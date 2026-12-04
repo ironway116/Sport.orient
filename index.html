@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Опросник спортсмена после тренировки</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Unbounded:wght@500;700&display=swap&subset=cyrillic">
+<style>
+:root{--bg:#eef3ef;--fg:#18211b;--mut:#66726b;--card:#fff;--line:#dbe3dd;--acc:#1f7a4d;--accfg:#fff;--soft:#e2f1e7;--bad:#c0392b;--badbg:#fbe5e1;--warn:#fff2c4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--fg:#e8eeea;--mut:#9aa7a0;--card:#1a231d;--line:#2c382f;--acc:#4cc38a;--accfg:#0a1a11;--soft:#1f3a2a;--bad:#ff8a80;--badbg:#4a2421;--warn:#4a4220;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101613;--fg:#e8eeea;--mut:#9aa7a0;--card:#1a231d;--line:#2c382f;--acc:#4cc38a;--accfg:#0a1a11;--soft:#1f3a2a;--bad:#ff8a80;--badbg:#4a2421;--warn:#4a4220;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 0;min-height:100vh}
+h1{font-size:24px;margin:8px 0 4px}h2{font-size:22px;line-height:1.25;margin:6px 0 16px}h3{font-size:17px;margin:0 0 4px}
+.mut{color:var(--mut);font-size:14px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+button,input,select{font:inherit;color:var(--fg)}
+button{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:48px;padding:0 16px;cursor:pointer}
+button.p{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:700}
+button:disabled{opacity:.4}
+input[type=text],input[type=date],input[type=number],select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:42px;border-radius:21px}
+.chips button.on{background:var(--soft);border-color:var(--acc);font-weight:700}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:4px 0 14px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.tag{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grid button{min-height:56px;font-size:20px;font-weight:700;padding:0}
+.grid button.on{color:#fff;border-color:transparent}
+.row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.row b{flex:1;text-align:center;font-size:28px}.row button{width:56px;font-size:24px;padding:0}
+.nav{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 0;background:linear-gradient(transparent,var(--bg) 30%)}
+.nav button{flex:1}.nav .p{flex:2}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:8px 0}.bar i{display:block;height:100%;background:var(--bad);border-radius:4px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.sum b{display:block;font-size:26px}.sum span{font-size:12px;color:var(--mut)}
+.rank{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bad);color:#fff;font-size:14px;font-weight:700;margin-right:8px}
+ul{margin:8px 0 0;padding-left:18px}li{margin-bottom:8px;font-size:14px}
+.good{background:var(--soft);border-color:var(--acc)}
+.q{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}.q.w{color:var(--bad);font-weight:700}
+.top{display:flex;gap:8px;align-items:center;margin-bottom:10px}.top .chips{flex:1;flex-wrap:nowrap}
+.top>button{min-height:42px;border-radius:21px;padding:0 12px;white-space:nowrap}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;padding:0 14px}details[open]{padding-bottom:12px}
+summary{list-style:none;cursor:pointer;padding:12px 0;display:flex;justify-content:space-between;gap:8px;font-weight:600}summary::-webkit-details-marker{display:none}
+.spark{display:flex;align-items:flex-end;gap:3px;height:48px;margin:8px 0}.spark i{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px}
+.hs{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.hs:last-child{border:0}
+.hint{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:17px;margin:0 0 8px}
+:root{--bg:#f1f3ec;--card:#fffffb;--fg:#1d2a22;--mut:#5d6b62;--line:#dde2d2;--acc:#c2237a;--accfg:#fff;--soft:#fbe6f1;--forest:#2e7d4f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111916;--card:#19231e;--fg:#e8efe9;--mut:#9db0a5;--line:#29382f;--acc:#ff7ab8;--accfg:#2b0819;--soft:#3b2032;--forest:#6fd09a}}
+:root[data-theme="dark"]{--bg:#111916;--card:#19231e;--fg:#e8efe9;--mut:#9db0a5;--line:#29382f;--acc:#ff7ab8;--accfg:#2b0819;--soft:#3b2032;--forest:#6fd09a}
+body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;background-color:var(--bg);background-attachment:fixed;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27360%27 height=%27360%27 fill=%27none%27 stroke=%27%238a7d4a%27 stroke-opacity=%27.16%27%3E%3Cg transform=%27rotate(-20 180 180)%27%3E%3Cellipse cx=%27180%27 cy=%27180%27 rx=%27160%27 ry=%27100%27/%3E%3Cellipse cx=%27180%27 cy=%27180%27 rx=%27125%27 ry=%2778%27/%3E%3Cellipse cx=%27180%27 cy=%27180%27 rx=%2792%27 ry=%2756%27/%3E%3Cellipse cx=%27180%27 cy=%27180%27 rx=%2760%27 ry=%2733%27/%3E%3Cellipse cx=%27180%27 cy=%27180%27 rx=%2728%27 ry=%2713%27/%3E%3C/g%3E%3C/svg%3E")}
+main{padding-bottom:100px}
+h1,h2,.sum b,.grid button,.brand{font-family:Unbounded,Nunito,system-ui,sans-serif}
+h1{font-size:23px;line-height:1.2;margin:14px 0 6px}h2{font-size:18px;line-height:1.3;margin:18px 0 10px}
+.card,details,.sum div{border-radius:20px;box-shadow:none}
+button{border-radius:16px;min-height:52px;font-weight:700;transition:transform .08s}button:active{transform:scale(.97)}
+button.p{background:var(--acc);border-color:var(--acc);font-size:17px;min-height:58px}
+.chips button{min-height:46px;border-radius:23px}.chips button.on{background:var(--soft);border-color:var(--acc);color:var(--acc)}
+.top{justify-content:space-between;margin-bottom:4px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--acc);font-size:14px;font-weight:700}
+.top>button{min-height:40px;font-size:14px;padding:0 12px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
+.tabs button{flex:1;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;min-height:54px;border:0;background:none;color:var(--mut);font-size:13px}
+.tabs button b{font-size:19px;line-height:1}.tabs button.on{color:var(--acc);background:var(--soft)}
+.nav{padding:10px 0}body.tabbed .nav{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+.grid{gap:10px}.grid button{min-height:62px;font-size:20px;border-radius:18px}
+.lab{text-align:center;font-weight:800;color:var(--acc);margin:14px 0 18px;min-height:1.5em}
+.hint{font-size:19px;line-height:1.4;font-weight:700;border:0;padding:16px 18px;border-radius:20px}
+.tag{font-size:13px;color:var(--mut);text-transform:none;letter-spacing:0;font-weight:700}
+.prog{height:8px;border-radius:4px}.prog i{background:linear-gradient(90deg,var(--forest),var(--acc))}
+.sum b{font-size:22px;color:var(--acc)}.rank{background:var(--acc);color:var(--accfg)}.spark i{background:var(--forest)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ch{width:100%;height:auto;display:block}.ch .g{stroke:var(--line);fill:none}.ch text{fill:var(--mut);font-size:10px;font-family:Nunito,system-ui,sans-serif}
+.ch .ln{fill:none;stroke:var(--acc);stroke-width:3;stroke-linejoin:round}.ch .dot{fill:var(--card);stroke:var(--acc);stroke-width:3}.ch .bar{fill:var(--forest)}.ch .vt{fill:var(--fg);font-weight:700}
+.ch .ra{fill:var(--acc);fill-opacity:.25;stroke:var(--acc);stroke-width:2.5}.ch .rl{fill:none;stroke:var(--forest);stroke-width:2.5;stroke-dasharray:5 4}
+.bgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bg{background:var(--soft);border-radius:16px;padding:12px 6px;text-align:center;font-size:12px}.bg span{display:block;font-size:28px;margin-bottom:4px}.bg.lock{opacity:.35;filter:grayscale(1)}
+.sb{display:grid;grid-template-columns:1.1fr 1fr 40px;gap:8px;align-items:center;font-size:14px;padding:5px 0}.sb div{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.sb div i{display:block;height:100%;border-radius:5px}.sb em{font-style:normal;font-weight:800;text-align:right}
+.up{color:#2e8b57;font-size:13px}
+.why{font-size:13px;color:var(--mut);margin:4px 0 0}
+.ck{width:46px;height:46px;min-height:46px;padding:0;border-radius:12px;border:2px solid var(--line);font-size:24px;color:#fff;flex:none}.ck.on{background:var(--forest);border-color:var(--forest)}
+textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px;font:inherit;color:var(--fg);resize:vertical}
+.bg.lock{opacity:1;filter:none}.bg.lock span{opacity:.3;filter:grayscale(1)}.bg small{display:block;color:var(--mut);font-size:11px;margin-top:3px;line-height:1.25;font-weight:600}.bg:not(.lock){border:2px solid var(--acc)}
+@keyframes pop{0%{transform:scale(.6);opacity:.4}60%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+@keyframes slidein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes cheer{0%{opacity:0;transform:translateY(-8px)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@keyframes fall{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(105vh) rotate(var(--r))}}
+.in{animation:slidein .35s ease-out}.pop{animation:pop .35s ease-out}
+.face{font-size:34px;line-height:1;height:38px}
+.cheer{display:flex;gap:8px;align-items:center;justify-content:center;background:var(--soft);color:var(--acc);border-radius:14px;padding:8px 12px;margin-bottom:10px;font-weight:800;animation:cheer 2.6s ease-out forwards}.cheer.big{font-size:17px;padding:12px}
+.xp{float:right;font-weight:800;color:var(--acc);font-family:Unbounded,sans-serif;font-size:13px}
+.pw{position:relative;margin:6px 0 14px}.run{position:absolute;top:-12px;font-size:16px;transform:translateX(-50%);transition:left .3s}
+.rate{position:relative}.sp{position:absolute;left:50%;top:60px;font-size:20px;pointer-events:none;animation:fly .9s ease-out forwards}
+.cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}.cf span{position:absolute;top:-20px;font-size:22px;animation:fall 2.4s ease-in forwards}
+.hero{text-align:center;padding:22px 16px}.hero .em{font-size:56px;line-height:1;animation:pop .5s ease-out}.hero h2{margin:8px 0}
+.hero ul{list-style:none;padding:0;margin:12px 0 0;text-align:left}.hero li{margin-bottom:8px;font-size:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rt{display:flex;gap:6px}.rt button{min-height:40px;font-size:14px;padding:0 12px}
+.mu{float:right;min-height:30px;padding:0 8px;margin-right:8px;border-radius:15px;font-size:14px;line-height:1}
+.hp a{color:var(--acc);font-weight:700}
+details.ach{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 14px}details.ach[open]{padding-bottom:14px}details.ach>summary{padding:14px 0;font-weight:800}
+.ach h3{font-size:14px;margin:16px 0 8px;color:var(--mut)}.pip{letter-spacing:2px;font-size:12px;color:var(--mut)}.bg .pip{margin-top:2px}
+.bg[data-l="1"]{border:2px solid #cd7f32}.bg[data-l="2"]{border:2px solid #a8b3bd}.bg[data-l="3"]{border:2px solid #e5b400}.bg[data-l="1"] .pip{color:#cd7f32}.bg[data-l="2"] .pip{color:#8d99a4}.bg[data-l="3"] .pip{color:#d19e00}
+.mr{display:grid;grid-template-columns:1fr 54px 52px;gap:8px;align-items:center;padding:7px 0;font-size:14px;border-bottom:1px solid var(--line)}.mr:last-child{border:0}.mr em{font-style:normal;color:var(--mut);font-size:12px;text-align:right}
+.ref{width:100%;display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:14px 16px;min-height:64px;text-align:left;margin-top:4px;border-color:var(--acc)}.ref small{font-weight:600;color:var(--mut);font-size:13px}
+.chips.sc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chips.sc button{flex:none}
+.sr{display:grid;grid-template-columns:66px 1fr;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}.sr:last-child{border:0}
+.sr b{color:#fff;border-radius:8px;text-align:center;padding:4px 0;font-size:12px;font-family:Unbounded,sans-serif}
+.tb{width:100%;border-collapse:collapse;font-size:14px}.tb th,.tb td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}.tb th{color:var(--mut);font-size:12px}
+.lgt{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:8px 0}.lgt b{background:var(--soft);color:var(--acc);border-radius:8px;text-align:center;padding:6px 0;font-family:Unbounded,sans-serif;font-size:13px}
+.fcts{font-size:13px;color:var(--mut);margin:0 0 4px}.mu2{width:100%;margin:6px 0 8px;min-height:44px}
+details.sg summary span:first-child{display:flex;align-items:center;gap:8px}
+.zoom{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column}
+.zb{display:flex;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px))}.zb button{min-height:44px}
+.zs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;padding:6px}.zs img{display:block;max-width:none;height:auto}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-weight:700;cursor:pointer;margin:6px 0 8px}
+.mu2.p{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.sgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;padding:4px 0 12px}
+.sy{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 6px;font-size:13px;line-height:1.25}
+.sy b{color:#fff;border-radius:7px;padding:2px 8px;font:700 11px Unbounded,sans-serif}
+.si{background:#fff;border:1px solid #e3e3e3;border-radius:10px;width:64px;height:46px;display:grid;place-items:center}.si:empty{display:none}
+.spr{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.spr:last-child{border:0}.spr svg{flex:none;background:#fff;border:1px solid #e3e3e3;border-radius:10px;padding:4px;max-width:46%;height:auto}
+.cl{list-style:none;padding:0;margin:0}.cl li{margin-bottom:9px}.sw{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:8px;vertical-align:-3px;border:1px solid rgba(0,0,0,.18)}
+.hp{font-size:15px}.hp ul{margin:0;padding-left:18px}.hp li{margin-bottom:8px}.hp p{margin:0 0 8px}.dn{color:var(--bad);font-size:13px}
+body{background-image:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--map) 0 0/480px;opacity:var(--mapop,.55)}
+:root{--mapop:.55}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--mapop:.2}}
+:root[data-theme="dark"]{--mapop:.2}
+:root[data-theme="taiga"]{--bg:#eaf1e2;--card:#fbfdf7;--fg:#1b2b1f;--mut:#58695c;--line:#d0dec4;--acc:#2e7d4f;--accfg:#fff;--soft:#d9eedb;--forest:#7a9a3a;--bad:#b5451b;--badbg:#f6e1d6;--mapop:.5;color-scheme:light}
+:root[data-theme="sunset"]{--bg:#f8ede2;--card:#fffaf5;--fg:#2d2019;--mut:#7a6558;--line:#ecd9c8;--acc:#d9531e;--accfg:#fff;--soft:#fde1d0;--forest:#b8862b;--bad:#b3261e;--badbg:#fbe3e0;--mapop:.5;color-scheme:light}
+:root[data-theme="ocean"]{--bg:#e6eff6;--card:#fafdff;--fg:#14252f;--mut:#566b78;--line:#cbdce9;--acc:#1f78c1;--accfg:#fff;--soft:#d6e9f7;--forest:#2a9d8f;--bad:#c0392b;--badbg:#fbe3e0;--mapop:.5;color-scheme:light}
+details.mini{background:none;border:0;padding:0;margin:6px 0 0}details.mini summary{font-size:14px;color:var(--mut);padding:6px 0;font-weight:700}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-bottom:8px}.dt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.pb{display:grid;grid-template-columns:1.1fr 1.2fr 78px;gap:8px;align-items:center;padding:5px 0;font-size:14px}
+.pb div{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.pb div i{display:block;height:100%;border-radius:5px}
+.pb em{font-style:normal;font-size:12px;font-weight:800;text-align:right}
+.fc{border-left:8px solid var(--z)}.fh{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.rk{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--z);color:#fff;font:700 18px Unbounded,sans-serif;flex:none}
+.dr{background:var(--soft);border-radius:14px;padding:10px 12px;margin:8px 0}.dr b{display:block}.dr span{font-size:13px;color:var(--mut)}.dr p{margin:4px 0 0;font-size:15px}
+.wk{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.wk:last-child{border:0}
+.wk b{width:30px;font:700 13px Unbounded,sans-serif}.wk i{width:8px;height:38px;border-radius:4px;flex:none}.wk div{flex:1;font-size:15px}.wk small{color:var(--mut)}.wk em{font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap}
+button.w{color:var(--bad);border-color:var(--bad)}
+.card.tp{padding:12px}.tp .chips button i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px}
+.rate{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 12px;text-align:center;margin-bottom:12px}
+.rate .big{font:700 56px/1 Unbounded,Nunito,sans-serif;color:var(--c)}.rate .lab{margin:8px 0 14px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;min-height:44px;background:transparent;padding:0;border:0;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#d64545,#e6a23a,#7bbf4a,#2e8b57)}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#d64545,#e6a23a,#7bbf4a,#2e8b57)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;background:var(--card);border:6px solid var(--c);margin-top:-12px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--card);border:6px solid var(--c)}
+</style></head><body><main id="app"></main>
+<script>
+const SK=[["Контакт с картой",0,["Контакт с картой","Опорные ориентиры"]],["Чтение карты",0,["Чтение карты"]],["Чтение рельефа",0,["Чтение рельефа"]],["Азимут",0,["Азимут"]],["Контроль расстояния",0,["Контроль расстояния"]],["Контроль направления",0,["Контроль направления"]],["Выбор варианта пути",0,["Выбор варианта"]],["Планирование перегонов",0,["Планирование перегонов"]],["Атака КП (легенда)",0,["Атака КП","Взятие КП"]],["Чтение карты на скорости",0,["Чтение карты на скорости"]],["Скорость принятия решений",0,["Принятие решений"]],["Концентрация",1,["Концентрация"]],["Уверенность",1,["Уверенность"]],["Самостоятельность решений",1,["Самостоятельность"]],["Самоконтроль после ошибки",1,["Самоконтроль"]],["Стрессоустойчивость",1,["Стрессоустойчивость"]],["Безошибочность ориентирования",2,[]],["Качество принятия решений",2,["Принятие решений"]],["Скорость работы с картой",2,["Чтение карты на скорости"]],["Качество работы на высокой скорости",2,["Работа под нагрузкой"]],["Работа под усталостью",2,["Работа под утомлением"]]];
+const GN=["Технические навыки","Психологические навыки","Качество ориентирования"];
+const TT=["Азимут","Выбор варианта","Атака КП","Контакт с картой","Чтение рельефа","Скоростное ориентирование","Ориентирование по памяти","Контрольный старт","Длительная дистанция","Интервальная с картой","Спринт в парке","Ночное/сумерки","Игра на ориентирование","Разбор и теория","Другое"];
+const SOL=`Ушёл левее или правее КП|Ошибка азимута|Азимут|Азимутальные упражнения на коротких отрезках
+Искал КП 30–60 секунд|Нет точки атаки|Атака КП|Упражнения «последние 100 метров»
+Искал КП более минуты|Не умеет строить заход|Атака КП|Серии коротких перегонов на КП
+Пробежал призму|Потеря внимания|Взятие КП|Высокая плотность КП на короткой дистанции
+Выбран длинный маршрут|Плохой анализ вариантов|Выбор варианта|Разбор перегонов, маршрутные задачи
+Полез через непроходимый лес|Ошибка оценки проходимости|Выбор варианта|Сравнение нескольких вариантов на местности
+Потерял время на подъёме|Плохая оценка рельефа|Выбор варианта|Анализ набора высоты на картах
+Потерялся на перегоне|Потеря контакта с картой|Контакт с картой|Коридорное ориентирование, ориентирование по памяти
+Потерял направление в зелёнке|Не умеет держать курс|Контроль направления|Азимут через сложную местность
+Не добежал до КП|Ошибка оценки расстояния|Контроль расстояния|Прохождение и пробегание отрезков с угадыванием дистанции
+Перебежал КП|Ошибка расстояния|Контроль расстояния|Работа без GPS и часов по чувству расстояния
+Часто отвлекается|Низкая концентрация|Концентрация|Ориентирование по памяти, много мелких КП
+Вышел не к тому объекту|Ошибка привязки|Опорные ориентиры|Построение цепочки ориентиров
+Не видит следующий перегон заранее|Нет планирования|Планирование перегонов|Чтение на 1–2 КП вперёд
+Не успевает принимать решения|Медленное мышление|Принятие решений|Выбор варианта за 3–5 секунд
+Потерял карту после ускорения|Перегрузка внимания|Работа под нагрузкой|Интервалы + технические задания
+Теряет качество ориентирования в конце дистанции|Когнитивная усталость|Работа под утомлением|Техническая часть после интервальной тренировки
+После ошибки потерял ещё несколько минут|Паника|Самоконтроль|Искусственно создавать ситуацию ошибки и восстанавливаться
+Следует за соперниками|Зависимость от других|Самостоятельность|Массовые старты с обязательным объяснением своего варианта
+Сдаётся после ошибки|Низкая стрессоустойчивость|Стрессоустойчивость|Контрольные старты с усложнёнными условиями
+Боится рисковать|Неуверенность|Уверенность|Самостоятельный выбор варианта без подсказок
+Не заметил объект|Поверхностное чтение карты|Чтение карты|Медленное техничное ориентирование
+Часто останавливается|Медленное чтение карты|Чтение карты на скорости|Интервальное ориентирование
+Ошибки появились на высокой скорости|Навык не автоматизирован|Чтение карты на скорости|Спринтерское ориентирование
+Не понял рельеф|Слабое понимание форм рельефа|Чтение рельефа|Карта без троп, упражнения только по рельефу`.split("\n").map(r=>r.split("|"));
+
+const $=s=>document.querySelector(s),K="orient-app-v2";
+const today=new Date().toISOString().slice(0,10);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=v=>v==null?"—":+(+v).toFixed(1);
+const coef=(i,r)=>i<16?(10-r.e)*r.f*r.g:r.e;
+const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.ath||!S.ath.length)S={cur:0,ath:[
+ {n:"Арслан",ses:[{d:"",t:"",v:[360,0,0,0,0,0,0,0,180,0,0,180,60,0,0,0,10,10,10,10,9]}]},
+ {n:"Самира",ses:[{d:"",t:"",v:[300,0,240,2880,720,0,0,0,80,0,0,0,0,720,0,0,8,8,9,7,6]}]}]};
+let DB=null,tm;
+const push=()=>{clearTimeout(tm);tm=setTimeout(()=>{DB&&DB.set({json:JSON.stringify(S),t:S.t||0}).catch(()=>{})},600)};
+const norm=r=>{const c=r.ath.map(x=>({n:x.n||"",age:x.age||"",coach:x.coach||"",ses:(x.ses||[]).filter(s=>s.d||s.r),ach:x.ach,chk:x.chk||{}}));c.sort((x,y)=>y.ses.length-x.ses.length);const p=c[0];if(!p.ses.length&&["Арслан","Самира"].includes(p.n))p.n="";return{cur:0,ath:[p],t:r.t||0}};
+S=norm(S);
+const save=()=>{S.t=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}push()};
+const A=()=>S.ath[S.cur];
+const blank=()=>SK.map(()=>({e:null,f:0,g:0}));
+let R={s:-1,d:today,t:"",ans:blank()},V="quiz",arm=-1,TH="auto";
+try{TH=localStorage.getItem("orient-theme")||"auto"}catch(e){}
+const applyTh=()=>{const r=document.documentElement;TH=="auto"?r.removeAttribute("data-theme"):r.setAttribute("data-theme",TH)};applyTh();
+
+const QS=["Ты всё время знал, где находишься на карте? Или бывало, что терял карту и не понимал, где ты?","Ты внимательно читал карту: замечал дорожки, ручьи, камни и другие знаки на своём пути?","Ты понимал по линиям на карте, где горка, где ямка, а где склон?","Получалось бежать по компасу точно в нужную сторону и не уходить вбок?","Ты чувствовал, сколько метров уже пробежал, и вовремя останавливался у КП?","Ты держал прямой курс в лесу: не кружил и не сворачивал не туда?","Ты выбирал удачный путь к КП: не слишком длинный и не через непроходимые заросли?","Ты смотрел на карту заранее, куда бежать дальше, ещё до того как взял КП?","Ты подходил к КП уверенно: знал последний ориентир перед ним и находил КП сразу?","Когда ты бежал быстро, получалось при этом читать карту и не останавливаться?","Ты быстро решал, куда бежать, или долго стоял и думал?","Ты был внимательным всю тренировку и не отвлекался на посторонние мысли и других ребят?","Ты верил в свой выбор и смело бежал выбранным путём, не сомневаясь?","Ты принимал решения сам, а не бежал следом за другими?","Когда ты ошибался, получалось успокоиться и спокойно понять, где ты на карте?","Ты справлялся с волнением и не сдавался, когда было трудно?","Сколько ошибок ты сделал за тренировку? 10 — почти без ошибок, 1 — очень много.","Насколько удачными были твои решения, куда и как бежать?","Как быстро ты смотрел на карту и находил на ней нужное?","Насколько аккуратно ты ориентировался, когда бежал быстро?","Насколько хорошо ты ориентировался в конце тренировки, когда уже устал?"];
+const WD=["совсем не получалось","очень плохо","плохо","так себе","средне","неплохо","хорошо","очень хорошо","отлично","идеально"];
+const hdr1=()=>`<div class="top"><span class="brand"><svg viewBox="0 0 48 48" width="28" height="28"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>Ориентирование</span><span class="rt"><button data-a="snd" aria-label="Звук">${SND?"🔊":"🔇"}</button><button data-a="th" aria-label="Тема оформления">🎨 Тема</button></span></div><nav class="tabs"><button data-a="v" data-v="quiz" class="${V=="quiz"?"on":""}"><b>✎</b>Опрос</button><button data-a="v" data-v="stats" class="${V=="stats"?"on":""}"><b>▥</b>Статистика</button><button data-a="v" data-v="help" class="${V=="help"?"on":""}"><b>?</b>Справка</button></nav>`;
+const hdrOld=()=>`<div class="top"><div class="chips"><button data-a="v" data-v="quiz" class="${V=="quiz"?"on":""}">Опрос</button><button data-a="v" data-v="stats" class="${V=="stats"?"on":""}">Статистика</button></div><button data-a="th">${{auto:"🌓 Авто",light:"☀️ Светлая",dark:"🌙 Тёмная"}[TH]}</button></div>`;
+let ST="ov";
+const SH=["Контакт","Карта","Рельеф","Азимут","Дистанция","Курс","Выбор пути","План","Атака КП","Скорость","Решения","Внимание","Уверенность","Самостоят.","Самоконтроль","Стресс"];
+const fd=d=>d?d.slice(8,10)+"."+d.slice(5,7):"";
+const sc=v=>`hsl(${(v-1)*12},65%,42%)`;
+const mean=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((t,x)=>t+x,0)/a.length:null};
+function lineSVG(vals,labs,mn,mx){
+  const W=340,H=150,l=30,r=12,t=12,b=26,X=i=>l+(vals.length<2?(W-l-r)/2:i*(W-l-r)/(vals.length-1)),Y=v=>t+(1-(v-mn)/(mx-mn))*(H-t-b);
+  let g="";for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4,y=Y(v);g+=`<line class="g" x1="${l}" x2="${W-r}" y1="${y}" y2="${y}"/><text x="${l-6}" y="${y+3}" text-anchor="end">${+v.toFixed(1)}</text>`}
+  const p=vals.map((v,i)=>[X(i),Y(v)]);
+  return `<svg viewBox="0 0 ${W} ${H}" class="ch">${g}<polyline class="ln" points="${p.map(q=>q.join(",")).join(" ")}"/>${p.map(q=>`<circle class="dot" cx="${q[0]}" cy="${q[1]}" r="5"/>`).join("")}${labs.map((s,i)=>vals.length<9||i%2==0?`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${s}</text>`:"").join("")}</svg>`;
+}
+function barSVG(vals,labs){
+  const W=340,H=150,l=36,r=8,t=14,b=26,mx=Math.max(10,...vals),n=vals.length,bw=Math.min(36,(W-l-r)/n*.7),X=i=>l+(i+.5)*(W-l-r)/n,Y=v=>t+(1-v/mx)*(H-t-b);
+  let g="";for(let k=0;k<=3;k++){const v=mx*k/3,y=Y(v);g+=`<line class="g" x1="${l}" x2="${W-r}" y1="${y}" y2="${y}"/><text x="${l-6}" y="${y+3}" text-anchor="end">${Math.round(v)}</text>`}
+  return `<svg viewBox="0 0 ${W} ${H}" class="ch">${g}${vals.map((v,i)=>`<rect class="bar" x="${X(i)-bw/2}" y="${Y(v)-(v<=0?2:0)}" width="${bw}" height="${Math.max(2,H-b-Y(v))}" rx="4"/>${n<=8?`<text class="vt" x="${X(i)}" y="${Y(v)-4}" text-anchor="middle">${v}</text>`:""}<text x="${X(i)}" y="${H-8}" text-anchor="middle">${labs[i]}</text>`).join("")}</svg>`;
+}
+function radar(avg,last){
+  const cx=210,cy=170,R=92,N=16,P=(i,v)=>{const q=(-90+i*360/N)*Math.PI/180;return[cx+Math.cos(q)*v*R/10,cy+Math.sin(q)*v*R/10]};
+  const pt=p=>p.map(x=>x.toFixed(1)).join(","),poly=a=>a.map((v,i)=>pt(P(i,v==null?0:v))).join(" ");
+  const rings=[2,4,6,8,10].map(v=>`<polygon class="g" points="${Array.from({length:N},(_,i)=>pt(P(i,v))).join(" ")}"/>`).join("");
+  const ax=SH.map((s,i)=>{const e=P(i,10),l=P(i,12.2),c=Math.cos((-90+i*360/N)*Math.PI/180);return `<line class="g" x1="${cx}" y1="${cy}" x2="${e[0].toFixed(1)}" y2="${e[1].toFixed(1)}"/><text x="${l[0].toFixed(1)}" y="${(l[1]+3).toFixed(1)}" text-anchor="${c>.25?"start":c<-.25?"end":"middle"}">${s}</text>`}).join("");
+  return `<svg viewBox="0 0 420 340" class="ch">${rings}${ax}<polygon class="ra" points="${poly(avg)}"/>${last?`<polygon class="rl" points="${poly(last)}"/>`:""}</svg>`;
+}
+function stats(){
+  const a=A(),N=a.ses.length,rs=a.ses.filter(x=>x.r),n=rs.length;
+  const E=x=>x.r.slice(0,16).reduce((u,y)=>u+y[1],0),T=x=>x.r.slice(0,16).reduce((u,y)=>u+y[1]*y[2],0);
+  const head=`<h1>Моя статистика</h1><p class="mut">${esc(a.n)}${a.age?", "+esc(a.age)+" лет":""}${a.coach?" · "+esc(a.coach):""}</p>`;
+  if(!n)return hdr()+head+`<div class="card"><h3>Пока нет данных</h3><p class="mut" style="margin:0 0 12px">Пройди первый опрос после тренировки, и здесь появятся графики и твой ранг.</p><button class="p" data-a="v" data-v="quiz" style="width:100%">Пройти опрос</button></div>`;
+  const sk=i=>rs.map(x=>x.r[i][0]),avg=SK.map((_,i)=>mean(sk(i))),last=rs[n-1].r.map(y=>y[0]),prev=n>1?rs[n-2].r.map(y=>y[0]):null;
+  const L=rs.slice(-10),labs=L.map(x=>fd(x.d)||"—");
+  const tabs=[["ov","Обзор"],["sk","Навыки"],["pl","Что тренировать"],["hi","История"]];
+  const chips=`<div class="chips" style="margin:4px 0 14px">${tabs.map(t=>`<button data-a="st" data-v="${t[0]}" class="${ST==t[0]?"on":""}">${t[1]}</button>`).join("")}</div>`;
+  let body="";
+  if(ST=="ov"){
+    const RK=[[0,"Новичок"],[1,"Следопыт"],[5,"Навигатор"],[10,"Мастер карты"],[20,"Легенда леса"]],rk=RK.filter(r=>N>=r[0]).pop(),nx=RK.find(r=>r[0]>N);
+    body=`<div class="card"><div class="tag">Твой ранг</div><h2 style="margin:4px 0">🧭 ${rk[1]}</h2>${nx?`<div class="prog" style="margin:8px 0 6px"><i style="width:${(N-rk[0])/(nx[0]-rk[0])*100}%"></i></div><p class="mut" style="margin:0">Ещё ${nx[0]-N} трен. до ранга «${nx[1]}»</p>`:`<p class="mut" style="margin:0">Высший ранг достигнут!</p>`}</div>
+    <div class="sum"><div><b>${N}</b><span>тренировок</span></div><div><b>${fmt(mean(avg.slice(0,16)))}</b><span>средняя оценка из 10</span></div><div><b>${rs.reduce((t,x)=>t+E(x),0)}</b><span>ошибок всего</span></div><div><b>${rs.reduce((t,x)=>t+T(x),0)}</b><span>секунд потеряно</span></div></div>
+    <h2>Мой профиль навыков</h2><div class="card"><p class="mut">Чем дальше от центра, тем лучше навык. Закрашено — среднее за все тренировки${n>1?", пунктир — последняя":""}.</p>${radar(avg.slice(0,16),n>1?last.slice(0,16):null)}</div>
+    <h2>Как растёт моя оценка</h2><div class="card"><p class="mut">Средняя оценка 16 навыков на каждой тренировке. Линия вверх — ты растёшь!</p>${lineSVG(L.map(x=>+mean(x.r.slice(0,16).map(y=>y[0])).toFixed(1)),labs,1,10)}</div>
+    <h2>Сколько времени я теряю</h2><div class="card"><p class="mut">Секунды, потерянные из-за ошибок. Чем ниже столбики, тем лучше.</p>${barSVG(L.map(T),labs)}</div>
+    <h2>Достижения</h2>${achH(a)}`;
+  }else if(ST=="sk"){
+    const o=avg.map((v,i)=>({i,v})).filter(x=>x.i<16&&x.v!=null).sort((x,y)=>y.v-x.v);
+    const row=x=>`<div class="sb"><span>${SK[x.i][0]}</span><div><i style="width:${x.v*10}%;background:${sc(x.v)}"></i></div><em>${fmt(x.v)}</em></div>`;
+    const arr=i=>prev?(last[i]>prev[i]?`<span class="up">▲ +${last[i]-prev[i]}</span>`:last[i]<prev[i]?`<span class="dn">▼ ${last[i]-prev[i]}</span>`:`<span class="mut">● без изменений</span>`):"";
+    body=`<h2>💪 Мои сильные стороны</h2><div class="card">${o.slice(0,3).map(row).join("")}</div>
+    <h2>🎯 Что подтянуть</h2><div class="card">${foc(a).top.map(t=>row({i:t.i,v:avg[t.i]})).join("")}</div>
+    <h2>Все навыки</h2><p class="mut">Нажми на навык: увидишь график оценок по тренировкам. Стрелка — изменение с прошлой тренировки.</p>
+    ${SK.slice(0,16).map((s,i)=>`<details><summary><span>${i+1}. ${s[0]}</span><span>${fmt(avg[i])} ${arr(i)}</span></summary><p class="why" style="margin:0 0 6px">${SKINFO[i]}</p>${lineSVG(sk(i),rs.map(x=>fd(x.d)||"—"),1,10)}<p class="mut" style="margin:0">Лучшая оценка: ${Math.max(...sk(i))} · последняя: ${last[i]}</p></details>`).join("")}
+    <h2>Качество ориентирования</h2><div class="card">${SK.slice(16).map((s,k)=>row({i:16+k,v:avg[16+k]}).replace(SK[16+k][0],s[0])).join("")}</div>`;
+  }else if(ST=="pl"){
+    body=plan(a);
+  }else{
+    body=`<h2>Все тренировки</h2><div class="card">${a.ses.map((x,j)=>({x,j})).reverse().map(({x,j})=>`<div class="hs"><span><b>${esc(x.d)||"Ранняя запись"}</b> ${esc(x.t)}<br><span class="mut">${x.r?E(x)+" ош., "+T(x)+" с, оценка "+fmt(mean(x.r.slice(0,16).map(y=>y[0]))):"подробности не сохранены"}</span>${x.note?`<br><span class="mut">«${esc(x.note)}»</span>`:""}</span><button data-a="ds" data-v="${j}" style="min-height:38px">${arm==j?"Точно?":"×"}</button></div>`).join("")}</div>
+    <h2>Мои данные</h2><div class="card"><label style="margin-top:0">Имя</label><input type="text" data-p="n" value="${esc(a.n)}"><label>Возраст</label><input type="number" inputmode="numeric" data-p="age" value="${esc(a.age)}"><label>Тренер или клуб</label><input type="text" data-p="coach" value="${esc(a.coach)}"></div>
+    ${dataH()}<div class="card">${DEL?`<h3>Удалить всю историю?</h3><p class="mut" style="margin:0 0 8px">Будут удалены профиль, тренировки и достижения, и приложение вернётся к экрану первого запуска. Сначала можно сохранить резервную копию: её можно загрузить обратно на этом экране.</p><button class="mu2 p" data-a="bk">⬇ Скачать резервную копию</button>${XS?`<p class="mut" style="margin:0 0 8px;font-weight:700">${esc(XS)}</p>`:""}<button class="mu2 w" data-a="dh2">Удалить всё</button><button class="mu2" data-a="dc">Отмена</button>`:`<button class="w" data-a="dh" style="width:100%">Удалить всю историю</button>`}</div>
+    <p class="mut">Данные хранятся в этом браузере и, если вы вошли в claude.ai, синхронизируются между вашими устройствами.</p>`;
+  }
+  const tt=R.tt;R.tt=null;return hdr()+(tt?`<div class="cheer big">${tt}</div>`:"")+head+chips+body;
+}
+function statsOld(){
+  const a=A(),n=a.ses.length,m=SK.map((_,i)=>med(a.ses.map(x=>x.v[i])));
+  const rs=a.ses.filter(x=>x.r),E=x=>x.r.slice(0,16).reduce((u,y)=>u+y[1],0),T=x=>x.r.slice(0,16).reduce((u,y)=>u+y[1]*y[2],0);
+  const er=rs.reduce((t,x)=>t+E(x),0),tm=rs.reduce((t,x)=>t+T(x),0);
+  const tech=m.map((v,i)=>({i,v})).filter(o=>o.i<16).sort((x,y)=>(y.v||0)-(x.v||0));
+  const mx=Math.max(1,...tech.map(o=>o.v||0));
+  const det=o=>{const vs=a.ses.map(x=>x.v[o.i]),M=Math.max(1,...vs.map(x=>x||0)),rows=SOL.filter(r=>SK[o.i][2].includes(r[2]));
+    return `<details><summary><span>${SK[o.i][0]}</span><span>${fmt(o.v)}</span></summary><div class="bar"><i style="width:${(o.v||0)/mx*100}%"></i></div>
+    <p class="mut" style="margin:0">Коэффициент по тренировкам, от старых к новым:</p><div class="spark">${vs.map(x=>`<i style="height:${(x||0)/M*100}%"></i>`).join("")}</div><p class="mut" style="margin:0">${vs.map(x=>fmt(x)).join(" · ")}</p>
+    ${rows.length&&o.v>0?`<ul>${rows.map(r=>`<li><b>${r[0]}</b> — ${r[1]}.<br>Тренировать: ${r[3]}</li>`).join("")}</ul>`:""}</details>`};
+  const ql=SK.slice(16).map((s,k)=>{const vs=a.ses.map(x=>x.v[16+k]).filter(x=>x!=null),av=vs.length?vs.reduce((t,x)=>t+x,0)/vs.length:null;
+    return `<div class="q ${av!=null&&av<8?"w":""}"><span>${s[0]}</span><span>среднее ${fmt(av)} · последняя ${fmt(vs[vs.length-1])}</span></div>`}).join("");
+  const hist=a.ses.map((x,j)=>({x,j})).reverse().map(({x,j})=>`<div class="hs"><span><b>${esc(x.d)||"Ранняя запись"}</b> ${esc(x.t)}<br><span class="mut">${x.r?E(x)+" ош., "+T(x)+" с потеряно":"подробности не сохранены"}</span></span><button data-a="ds" data-v="${j}" style="min-height:38px">${arm==j?"Точно?":"×"}</button></div>`).join("");
+  return hdr()+`<h1>Статистика</h1><div class="chips" style="margin:8px 0 14px">${S.ath.map((x,i)=>`<button data-a="ath" data-v="${i}" class="${i==S.cur?"on":""}">${esc(x.n)}</button>`).join("")}</div>
+  ${n?`<div class="sum"><div><b>${n}</b><span>тренировок</span></div><div><b>${rs.length?er:"—"}</b><span>ошибок всего</span></div><div><b>${rs.length?tm:"—"}</b><span>секунд потеряно</span></div><div><b style="font-size:16px">${tech[0].v>0?SK[tech[0].i][0]:"—"}</b><span>самый отстающий навык</span></div></div>
+  ${plan(a)}<h2>Все навыки подробно</h2><p class="mut">Чем выше коэффициент, тем слабее навык. Нажмите на навык, чтобы увидеть подробности и что тренировать.</p>${tech.map(det).join("")}
+  <h2>Качество ориентирования</h2><div class="card">${ql}</div><h2>История</h2><div class="card">${hist}</div>`:`<div class="card"><p class="mut" style="margin:0">У ${esc(a.n)} пока нет записей. Пройдите первый опрос.</p></div>`}
+  <div class="card"><button class="w" data-a="da" style="width:100%" ${S.ath.length<2?"disabled":""}>${armA?"Точно удалить? Нажмите ещё раз":"Удалить спортсмена «"+esc(a.n)+"»"}</button>${S.ath.length<2?`<p class="mut" style="margin:8px 0 0">Единственного спортсмена удалить нельзя: сначала добавьте нового на вкладке «Опрос».</p>`:`<p class="mut" style="margin:8px 0 0">Вместе со спортсменом удалится вся его история.</p>`}</div>
+  <p class="mut">Данные накапливаются и хранятся в этом браузере на этом устройстве.</p>`;
+}
+function start(){
+  const a=A();
+  if(!a.n)return hdr()+`<h1>Давай знакомиться!</h1><p class="mut">Эти данные нужны для твоей статистики и хранятся только у тебя.</p>
+  ${impBox()}<div class="card"><label style="margin-top:0">Как тебя зовут?</label><input type="text" data-p="n" placeholder="Имя" value=""><label>Сколько тебе лет? (необязательно)</label><input type="number" inputmode="numeric" data-p="age" value="${esc(a.age)}"><label>Тренер или клуб (необязательно)</label><input type="text" data-p="coach" value="${esc(a.coach)}"></div>
+  <div class="nav"><button class="p" data-a="pf">Сохранить и начать →</button></div>`;
+  const xs=XS;XS="";return hdr()+(xs?`<div class="card good"><p style="margin:0;font-weight:700">${esc(xs)}</p></div>`:"")+`<h1>Привет, ${esc(a.n)}!</h1><p class="mut">21 вопрос про тренировку, около 3 минут. В конце — твои результаты и план, что тренировать.</p>
+  <div class="card"><label style="margin-top:0">Дата</label><input type="date" id="dt" value="${R.d}"></div><button class="ref" data-a="v" data-v="ref">📖 Справочник по ориентированию<small>знаки карты, легенды КП, дисциплины, техника, правила</small></button>
+  <div class="nav"><button class="p" data-a="go" data-v="0">Начать опрос →</button></div>`;
+}
+function startOld(){
+  return hdr()+`<h1>Опросник после тренировки</h1><p class="mut">21 навык, около 3 минут. В конце — итог и над чем работать.</p>
+  <div class="card"><label style="margin-top:0">Спортсмен</label>
+  <div class="chips">${S.ath.map((x,i)=>`<button data-a="ath" data-v="${i}" class="${i==S.cur?"on":""}">${esc(x.n)}</button>`).join("")}</div>
+  <label>Новый спортсмен</label><div class="row"><input type="text" id="nm" placeholder="Имя"><button data-a="add" style="width:auto">Добавить</button></div>
+  <label>Дата</label><input type="date" id="dt" value="${R.d}">
+  <label>Тип тренировки</label><div class="chips">${TT.map(t=>`<button data-a="tt" data-v="${t}" class="${R.t==t?"on":""}">${t}</button>`).join("")}</div></div>
+  <div class="nav"><button class="p" data-a="go" data-v="0">Начать опрос →</button></div>`;
+}
+const THEMES=[["auto","Авто","#9aa5a0"],["light","Карта","#c2237a"],["dark","Ночной лес","#ff7ab8"],["taiga","Тайга","#2e7d4f"],["sunset","Закат","#d9531e"],["ocean","Море","#1f78c1"]];
+let TP=false,armA=false;
+const hdr=()=>hdr1().replace("</div><nav",`</div>${TP?`<div class="card tp"><div class="chips">${THEMES.map(t=>`<button data-a="tm" data-v="${t[0]}" class="${TH==t[0]?"on":""}"><i style="background:${t[2]}"></i>${t[1]}</button>`).join("")}</div></div>`:""}<nav`);
+const MAP=`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480"><path d="M40 60C120 20 200 50 190 120S90 190 40 140Z" fill="#f4dc6a" opacity=".8"/><path d="M300 280C380 240 450 290 430 360S330 420 290 360Z" fill="#8fcf7c" opacity=".7"/><ellipse cx="90" cy="360" rx="45" ry="26" fill="#86c5e8" opacity=".75"/><g fill="none" stroke="#b7742c" stroke-width="1"><g transform="rotate(-25 330 110)"><ellipse cx="330" cy="110" rx="120" ry="70"/><ellipse cx="330" cy="110" rx="90" ry="50"/><ellipse cx="330" cy="110" rx="60" ry="30" stroke-width="2"/><ellipse cx="330" cy="110" rx="30" ry="12"/></g><ellipse cx="110" cy="430" rx="70" ry="30"/></g><path d="M0 250C80 230 140 290 240 260S400 230 480 250" fill="none" stroke="#222" stroke-width="1.6" stroke-dasharray="7 4"/><g fill="none" stroke="#c2237a" stroke-width="2.2"><circle cx="150" cy="200" r="16"/><circle cx="260" cy="420" r="16"/><path d="M157 214L253 406"/><path d="M118 190l12-22 12 22z"/></g><g fill="#222"><circle cx="400" cy="200" r="2.5"/><circle cx="60" cy="290" r="2"/><circle cx="220" cy="60" r="2.5"/><circle cx="420" cy="440" r="2"/></g></svg>`;
+document.documentElement.style.setProperty("--map",'url("data:image/svg+xml,'+encodeURIComponent(MAP)+'")');
+const moreH=(i,r)=>i<16&&r.e!==null&&r.e<10?`<div class="card"><label style="margin-top:0">Сколько раз ты ошибся из-за этого? (сбился, ушёл не туда, не нашёл КП)</label><div class="row"><button data-a="f" data-v="-1">−</button><b>${r.f}</b><button data-a="f" data-v="1">+</button></div>${r.f>0?`<label>Сколько секунд примерно ты потерял?</label><input type="number" inputmode="numeric" min="0" id="gv" value="${r.g||""}" placeholder="0"><div class="chips" style="margin-top:8px">${[30,60,120,180,300].map(v=>`<button data-a="g" data-v="${v}" class="${r.g===v?"on":""}">${v} с</button>`).join("")}</div>`:""}</div>`:"";
+const setE=x=>{const i=R.s,r=R.ans[i];r.e=x;if(x==10||i>15){r.f=0;r.g=0}
+  $("#big").textContent=x;$("#lab").textContent=WD[x-1];const m=$("#rate");m.classList.remove("unset");m.style.setProperty("--c","hsl("+(x-1)*12+",65%,42%)");$("#nx").disabled=false;fx(x);
+  const h=moreH(i,r),el=$("#more");if(!!el.firstChild!=!!h)el.innerHTML=h};
+document.addEventListener("pointerup",e=>{if(e.target.id=="sl"&&R.ans[R.s].e===null)setE(+e.target.value)});
+function step(){
+  const i=R.s,s=SK[i],r=R.ans[i],c=r.e===null?"var(--mut)":"hsl("+(r.e-1)*12+",65%,42%)";
+  const an=R.an,ch=R.ch;R.an=0;R.ch=null;lastE=r.e;
+  return `${ch?`<div class="cheer ${ch[1]?"big":""}">${ch[0]}</div>`:""}<div class="${an?"in":""}"><div class="pw"><div class="prog" style="margin:0"><i style="width:${i/21*100}%"></i></div><span class="run" style="left:${Math.max(2,i/21*100)}%">🧭</span></div><div class="xp">⭐ ${R.xp||0}</div><button class="mu" data-a="snd" aria-label="Звук">${SND?"🔊":"🔇"}</button><div class="tag">${GN[s[1]]} · ${i+1} из 21</div><h2>${s[0]}</h2><p class="hint">${QS[i]}</p><details class="mini"><summary>Зачем это нужно?</summary><p class="mut" style="margin:0 0 8px">${SKINFO[i]}</p></details>
+  <div class="rate" id="rate" style="--c:${c}"><div class="face" id="face">${r.e===null?"🧭":FC[r.e-1]}</div><div class="big" id="big">${r.e===null?"?":r.e}</div><div class="lab" id="lab">${r.e===null?"Подвигай ползунок":WD[r.e-1]}</div>
+  <input type="range" id="sl" min="1" max="10" step="1" value="${r.e??5}" aria-label="Оценка от 1 до 10"><div class="ends"><span>1 · совсем нет</span><span>10 · отлично</span></div></div>
+  <div id="more">${moreH(i,r)}</div>
+  <div class="nav"><button data-a="go" data-v="${i-1}">←</button><button class="p" id="nx" data-a="go" data-v="${i+1}" ${r.e===null?"disabled":""}>${i==20?"Показать итог":"Далее →"}</button></div></div>`;
+}
+function stepOld(){
+  const i=R.s,s=SK[i],r=R.ans[i];
+  const sc=Array.from({length:10},(_,k)=>k+1).map(k=>`<button data-a="e" data-v="${k}" class="${r.e===k?"on":""}" ${r.e===k?`style="background:hsl(${(k-1)*12},65%,42%)"`:""}>${k}</button>`).join("");
+  const more=i<16&&r.e!==null&&r.e<10?`<div class="card"><label style="margin-top:0">Сколько раз ты ошибся из-за этого? (сбился, ушёл не туда, не нашёл КП)</label>
+   <div class="row"><button data-a="f" data-v="-1">−</button><b>${r.f}</b><button data-a="f" data-v="1">+</button></div>
+   ${r.f>0?`<label>Сколько секунд примерно ты потерял?</label><input type="number" inputmode="numeric" min="0" id="gv" value="${r.g||""}" placeholder="0">
+   <div class="chips" style="margin-top:8px">${[30,60,120,180,300].map(v=>`<button data-a="g" data-v="${v}" class="${r.g===v?"on":""}">${v} с</button>`).join("")}</div>`:""}</div>`:"";
+  return `<div class="prog"><i style="width:${i/21*100}%"></i></div>
+  <div class="tag">${GN[s[1]]} · ${i+1} из 21</div><h2>${s[0]}</h2>
+  <p class="hint">${QS[i]}</p><p class="mut">1 — совсем не получалось · 10 — всё получилось отлично</p>
+  <div class="grid">${sc}</div><p class="lab">${r.e===null?"Нажми на цифру":r.e+" — "+WD[r.e-1]}</p>${more}
+  <div class="nav"><button data-a="go" data-v="${i-1}">←</button><button class="p" data-a="go" data-v="${i+1}" ${r.e===null?"disabled":""}>${i==20?"Показать итог":"Далее →"}</button></div>`;
+}
+const DR=[
+[["Бег с картой в руке","2 км по тропам: карта всё время перед глазами, большой палец на текущем месте. Каждые 30 секунд тренер спрашивает «где ты?».",20],["Ориентирование по памяти","Запомни перегон за 20 секунд, убери карту и добеги до КП. Потом сверь маршрут с картой.",25]],
+[["Знаки на ходу","Идём шагом по участку, ребёнок вслух называет каждый знак карты: тропа, ручей, камень, яма.",20],["Короткая дистанция на 6 КП","Только по картинке карты, без лишних подсказок. После финиша разбор: какие знаки пропустил.",25]],
+[["Карта только с горизонталями","Убираем лишнее: 5 КП по рельефу, ребёнок определяет горки, ямки и склоны.",25],["Рисуем рельеф","Перед стартом нарисуй профиль перегона (вверх, вниз, ровно), потом сверь на местности.",15]],
+[["Азимутальная звезда","От центра 8 лучей по 100 м: бег по азимуту до флажка и обратно.",20],["Азимут с парами шагов","Три перегона по азимуту в лесу, считай пары шагов и проверяй точность выхода на КП.",25]],
+[["Угадай расстояние","Проходи отрезки 100–300 м, до выхода называй расстояние, потом сверяй с картой.",20],["Мои пары шагов","Измерь, сколько пар шагов в 100 м шагом и бегом, запиши в таблицу.",15]],
+[["Прямой курс через лес","Бег 300 м по одному направлению, в конце измерь, на сколько метров ушёл вбок.",25],["Линия на ориентир","Выбери далёкий ориентир (дерево, столб) и беги к нему, проверяя компасом только раз в минуту.",20]],
+[["Два пути","Для 5 перегонов выбери два варианта, пробеги оба и сравни время.",30],["Разбор перегонов","После старта сядьте с картой: нарисуй, как можно было пробежать лучше.",20]],
+[["Читаю на КП вперёд","На каждом КП, прежде чем бежать, скажи вслух план на следующие 2 КП.",25],["Минута на старте","За минуту до старта нарисуй план первых трёх КП и назови первую точку атаки.",10]],
+[["Последние 100 метров","Подходы к 8 КП: перед каждым выбери ориентир-остановку и точку атаки.",25],["Чтение легенд","Перед КП читай легенду вслух и описывай, как должен выглядеть объект.",10]],
+[["Интервалы с картой","6 отрезков по 2 минуты быстро с картой, отдых 1 минута, после каждого вопрос тренера.",25],["Спринт-ориентирование","Парк или школьный двор: много КП на малой площади, нужно читать карту на скорости.",30]],
+[["Три секунды","На развилке за 3 секунды выбери путь вслух, потом проверь по карте.",20],["Карточки «куда бежать?»","Тренер показывает картинки-ситуации, ответ нужно дать за 5 секунд.",15]],
+[["Много мелких КП","Площадка с близкими КП: найти все по порядку, не отвлекаясь.",25],["Счёт и карта","Бег с одновременным счётом пар шагов и чтением карты.",20]],
+[["Выбор без подсказок","Тренер молчит, пока ребёнок сам выбирает путь. После финиша оцени каждое решение.",30],["Дневник удач","После каждой тренировки запиши 3 удачных решения.",5]],
+[["Старт без группы","Старт с интервалом: нельзя бежать за другими, только по своей карте.",30],["Объясни выбор","Перед стартом расскажи тренеру свой план, после финиша сравните с реальностью.",10]],
+[["Ошибка по сценарию","Тренер ставит КП в сложное место. При потере: остановись, 3 вдоха, найди точку на карте за 30 секунд.",25],["Правило «стоп — вдох — карта»","Отработать 5 раз подряд: остановка, 3 вдоха, поиск последней известной точки.",10]],
+[["Старт на время","Контрольный старт с таймером и зрителями.",30],["Ориентирование с помехами","Тренировка в группе, при шуме или в плохую погоду.",25]],
+[["Медленное техничное ориентирование","Дистанция в темпе, при котором все КП берутся чисто и без ошибок.",30]],
+[["Разбор после старта","Выбери самое удачное и самое слабое решение и объясни почему.",15]],
+[["Быстрый взгляд на карту","Карта на 3 секунды, потом назови всё, что запомнил.",10]],
+[["Интервалы + ориентирование","После быстрого отрезка сразу задание на ориентирование без ошибок.",25]],
+[["Техника после нагрузки","После интервалов или длинной пробежки пройти 5 КП без ошибок.",30]]];
+const ZN=["Главный фокус","Второй фокус","Третий фокус"],ZC=["#d64545","#e6872e","#d4a92c"];
+const foc=a=>{
+  const rs=a.ses.filter(x=>x.r).slice(-5),k=rs.length,w=rs.map((_,j)=>j+1),W=w.reduce((t,x)=>t+x,0)||1;
+  const wm=f=>rs.reduce((t,x,j)=>t+w[j]*f(x),0)/W;
+  const cs=Array.from({length:16},(_,i)=>wm(x=>coef(i,{e:x.r[i][0],f:x.r[i][1],g:x.r[i][2]}))),mc=Math.max(0,...cs);
+  const L=cs.map((c,i)=>{const s=wm(x=>x.r[i][0]),fr=wm(x=>x.r[i][1]>0?1:0),cn=mc>0?Math.log(1+c)/Math.log(1+mc):0,v=k?.5*(10-s)/9+.3*cn+.2*fr:0;return{i,v,s,c,fr,st:v>=.4?2:v>=.2?1:0}}).sort((x,y)=>y.v-x.v);
+  const m=SK.map((_,i)=>k&&i>=16?wm(x=>x.r[i][0]):null);
+  return{m,L,top:k?L.slice(0,3):[],k};
+};
+
+const SKINFO=["Всегда знать, где ты на карте. Без этого легко потеряться.","Замечать знаки на карте и находить их в лесу: это твои подсказки по дороге.","Понимать горки и ямки по линиям на карте: так можно выбрать лёгкий путь.","Бег по компасу. Помогает не сбиваться, когда в лесу нет тропинок.","Чувствовать, сколько метров пробежал, и понимать, что КП уже рядом.","Держать прямой путь, а не бегать кругами.","Из нескольких дорог выбрать быструю и безопасную: это экономит минуты.","Смотреть вперёд на 1–2 КП, тогда бежишь без остановок.","Точно подойти к КП: найти ориентир рядом и не пробежать мимо.","Читать карту на бегу, а не останавливаться каждые 10 секунд.","Быстро решить, куда бежать, пока другие ещё думают.","Держать внимание на карте и местности всю дистанцию.","Верить в свой выбор: сомнения заставляют стоять и терять секунды.","Решать самому, а не бежать за другими: так учишься по-настоящему.","Ошибки бывают у всех. Главное — быстро успокоиться и найти себя на карте.","Не терять голову на соревнованиях, когда волнуешься или устал.","Чем меньше ошибок, тем выше место в протоколе.","Не только быстро, но и правильно выбирать путь.","Как быстро ты смотришь на карту и находишь нужное.","Ориентироваться чисто, даже когда бежишь на пределе.","В конце дистанции мозг устаёт: этот навык помогает не ошибаться в финале."];
+const TTH={"Азимут":"учит бегать точно по компасу","Выбор варианта":"учит выбирать быстрый и безопасный путь к КП","Атака КП":"учит точно подходить к КП и не пробегать мимо","Контакт с картой":"учит всегда знать, где ты на карте","Чтение рельефа":"учит видеть горки, ямки и склоны по линиям","Скоростное ориентирование":"учит читать карту на высокой скорости","Ориентирование по памяти":"учит запоминать перегон и не смотреть на карту каждую секунду","Контрольный старт":"репетиция соревнований: проверяет всё сразу и учит волноваться правильно","Длительная дистанция":"развивает выносливость и внимание к концу дистанции","Интервальная с картой":"учит ориентироваться, когда пульс высокий","Спринт в парке":"учит быстро решать среди множества дорожек","Ночное/сумерки":"учит доверять компасу и карте, когда плохо видно","Игра на ориентирование":"делает тренировку весёлой: эстафеты, охота за флажками","Разбор и теория":"учит анализировать ошибки по карте без бега","Другое":"любая другая тренировка"};
+const EXTRA=[
+[["Игра «Где я?»","Партнёр водит тебя по парку, ты открываешь карту и ставишь точку, где находишься. Баллы за точность.",20,"👥 вдвоём","быстро находить себя на карте"],["Карта дома","По фото парка найди на карте, где снимок сделан.",15,"🏠 дома","связывать карту и местность"]],
+[["Лото знаков","Карточки с условными знаками: найди и назови 20 знаков за 2 минуты.",15,"🎮 игра","быстро узнавать знаки"],["Карта и фото","Сравни фото местности с картой и найди 5 отличий.",15,"🏠 дома","замечать детали"]],
+[["Рельеф из пластилина","Слепи холм и яму по линиям карты, потом найди их на местности.",25,"🏠 дома","видеть форму рельефа по линиям"],["Бег по склону","Пробеги вверх и вниз, называя, что показывают горизонтали.",20,"🌲 лес","чувствовать рельеф ногами"]],
+[["Азимутальная эстафета","Команды бегут по азимутам к флажкам: у кого точнее и быстрее.",25,"🎮 игра","быстро ставить компас"],["Компас вслепую","Ставь азимут на 8 направлений за 10 секунд, партнёр проверяет.",10,"👥 вдвоём","быстро работать с компасом"]],
+[["Дорожка на стадионе","100 м шагом и бегом: считай пары шагов и запомни свои цифры.",15,"🏟 стадион","знать свой шаг"],["Остановись на отметке","Беги и по команде остановись ровно на 150 м, партнёр проверит.",20,"👥 вдвоём","чувствовать дистанцию на бегу"]],
+[["Бег по лучу","Беги к дальнему дереву по прямой, потом проверь компасом, насколько ушёл вбок.",20,"🌲 лес","держать курс без компаса"],["Фигура с компасом","Пройди по азимутам фигуру на поляне и вернись в начало.",20,"🌲 лес","не терять направление"]],
+[["Три пути","Нарисуй на карте три маршрута и защити лучший перед тренером.",20,"🏠 дома","сравнивать варианты"],["Гонка вариантов","Двое бегут к КП разными путями и сравнивают время.",25,"👥 вдвоём","видеть реальную разницу путей"]],
+[["Подсвеченная карта","Маркером отметь весь маршрут заранее, потом пробеги его.",25,"🏠 дома","видеть дистанцию целиком"],["Карта с закрытыми КП","Видишь только текущий и следующий КП, планируй на ходу.",25,"🌲 лес","смотреть вперёд"]],
+[["Мишень","Около КП разложены 3 ориентира-остановки: выбери и объясни лучший.",20,"🌲 лес","уверенно выбирать точку атаки"],["Скоростное взятие","20 КП на поляне: найди каждый за 20 секунд.",20,"🎮 игра","быстро находить КП рядом"]],
+[["Чтение на пульсе","После 30 приседаний сразу читай карту и назови 3 следующих знака.",10,"🏟 стадион","читать карту при высоком пульсе"],["Мини-спринт","10 КП в школьном дворе на время.",20,"🏃 на бегу","быстро читать карту"]],
+[["Блиц-вопросы","Тренер показывает карту, на ответ 5 секунд.",10,"👥 вдвоём","решать быстро"],["Выбор на бегу","На развилке по свистку выбираешь путь без остановки.",20,"🏃 на бегу","решать, не замедляясь"]],
+[["Найди отличия","Две карты с 10 мелкими отличиями: найди за 3 минуты.",10,"🏠 дома","замечать мелочи"],["Тишина на дистанции","Дистанция без разговоров и телефона, внимание только на карту.",25,"🌲 лес","держать внимание"]],
+[["Объясни выбор","Расскажи другу, почему выбрал именно этот путь.",10,"👥 вдвоём","верить в решения"],["Один маршрут","Выбери путь и пробеги без остановок, даже если сомневаешься.",20,"🌲 лес","держать принятое решение"]],
+[["Своя карта","Старт группой, но у каждого своя карта и своя дистанция.",30,"🌲 лес","не копировать других"],["Проект тренировки","Сам составь маршрут для друга на 5 КП.",20,"🏠 дома","думать как постановщик"]],
+[["Игра «Потеряшка»","Тренер уводит тебя в незнакомое место: найди себя на карте за 2 минуты.",25,"🌲 лес","не паниковать при потере"],["Дыхание 4-4","Вдох 4, выдох 4, повтори 5 раз перед стартом и после ошибки.",5,"🏃 на бегу","быстро успокоиться"]],
+[["Старт с публикой","Выйди на старт перед одноклассниками или родителями.",30,"🏟 стадион","привыкнуть к вниманию"],["Репетиция волнения","Опиши, что чувствуешь перед стартом, и придумай свой ритуал успокоения.",10,"🏠 дома","управлять волнением"]],
+[["Контрольные точки","Перед каждым КП — стоп и проверка: есть ли ориентир-остановка?",25,"🌲 лес","убрать мелкие ошибки"]],
+[["Дневник решений","Запиши 3 решения: что выбрал, почему и к чему привело.",10,"🏠 дома","учиться на своих выборах"]],
+[["Карта на 3 секунды","Партнёр показывает карту 3 секунды, ты рисуешь по памяти.",10,"👥 вдвоём","быстро схватывать главное"]],
+[["Ускорение + КП","Ускорься на 30 секунд и сразу найди КП.",20,"🏃 на бегу","чисто ориентироваться на скорости"]],
+[["Финальная серия","После долгой пробежки найди 3 КП подряд без ошибок.",25,"🌲 лес","не ошибаться в финале"]]];
+EXTRA.forEach((d,i)=>DR[i].push(...d));
+const drH=x=>`<div class="dr"><b>${x[0]}</b><span>${x[3]?x[3]+" · ":""}${x[2]} мин</span><p>${x[1]}</p>${x[4]?`<p class="why">Зачем: ${x[4]}</p>`:""}</div>`;
+const drs=i=>DR[i].slice(0,2).map(drH).join("")+(DR[i].length>2?`<details class="mini"><summary>Ещё ${DR[i].length-2} упражнения</summary>${DR[i].slice(2).map(drH).join("")}</details>`:"");
+const wkKey=()=>{const d=new Date(),s0=new Date(d.getFullYear(),0,1);return d.getFullYear()+"-"+Math.ceil(((d-s0)/864e5+s0.getDay()+1)/7)};
+const doneN=a=>[0,1,2,3].filter(j=>(a.chk||{})[wkKey()+"-"+j]).length;
+const ckH=(a,j)=>{const k=wkKey()+"-"+j,on=(a.chk||{})[k];return `<button class="ck ${on?"on":""}" data-a="ck" data-v="${k}" aria-label="Отметить как выполненное">${on?"✓":""}</button>`};
+const goalH=(a,o)=>{const v=mean(a.ses.filter(x=>x.r).map(x=>x.r[o.i][0])),t=Math.min(10,Math.ceil((v||5)+2));return `<div class="card good"><h3>🎯 Цель на 2 недели</h3><p style="margin:6px 0 0">Подтянуть навык «${SK[o.i][0]}»: с оценки ${fmt(v)} до ${t}. Тренируй его 2–3 раза в неделю по 20–30 минут, остальные навыки просто поддерживай.</p></div>`};
+const EE=x=>x.r.slice(0,16).reduce((u,y)=>u+y[1],0),TS=x=>x.r.slice(0,16).reduce((u,y)=>u+y[1]*y[2],0);
+function achv(a){
+  const rs=a.ses.filter(x=>x.r),n=rs.length,N=a.ses.length,sc0=x=>x.r.map(y=>y[0]),avg16=x=>mean(sc0(x).slice(0,16));
+  const mk=(id,ic,nm,u,th,v,grp)=>({id,ic,nm,u,th,v:+v||0,lv:th.filter(t=>(+v||0)>=t).length,grp});
+  const ty=t=>a.ses.filter(x=>x.t==t).length,types=new Set(a.ses.map(x=>x.t).filter(Boolean)).size;
+  const days=a.ses.map(x=>Date.parse(x.d)).filter(x=>x).sort((x,y)=>x-y);
+  const maxWeek=days.reduce((m,d,i)=>{let c=0;for(let j=i;j<days.length&&days[j]-d<=6*864e5;j++)c++;return Math.max(m,c)},0);
+  const wk={};Object.keys(a.chk||{}).forEach(k=>{if(a.chk[k]){const q=k.split("-").slice(0,2).join("-");wk[q]=(wk[q]||0)+1}});
+  const weeks=Object.values(wk).filter(c=>c>=4).length,cl=rs.filter(x=>EE(x)==0).length,nol=rs.filter(x=>TS(x)==0).length;
+  const nines=rs.reduce((t,x)=>t+sc0(x).slice(0,16).filter(v=>v>=9).length,0),tens=rs.filter(x=>sc0(x).filter(v=>v==10).length>=5).length,lows=rs.reduce((t,x)=>t+sc0(x).filter(v=>v<=4).length,0);
+  const g=n>1?Math.max(0,avg16(rs[n-1])-avg16(rs[0])):0;
+  const fx0=n>1?(()=>{const f=sc0(rs[0]).slice(0,16),m=Math.min(...f),i=f.indexOf(m);return Math.max(0,sc0(rs[n-1])[i]-f[i])})():0;
+  const tcut=n>1&&TS(rs[0])>0?Math.max(0,100*(1-TS(rs[n-1])/TS(rs[0]))):0;
+  const psy=rs.filter(x=>mean(sc0(x).slice(11,16))>=8).length,cool=rs.filter(x=>sc0(x)[14]>=8&&sc0(x)[15]>=8).length,conf=rs.filter(x=>sc0(x)[12]>=9).length;
+  let st=0,best=0;for(let j=1;j<n;j++){if(avg16(rs[j])>avg16(rs[j-1])){st++;best=Math.max(best,st)}else st=0}
+  const mir=rs.filter((x,j)=>j&&Math.abs(avg16(x)-avg16(rs[j-1]))<.05).length;
+  const hr=x=>x.ts?new Date(x.ts).getHours():-1,lark=a.ses.filter(x=>hr(x)>=5&&hr(x)<9).length,owl=a.ses.filter(x=>hr(x)>=20).length;
+  const wend=a.ses.filter(x=>{const d=x.d?new Date(x.d).getUTCDay():-1;return d==0||d==6}).length;
+  const back=days.filter((d,i)=>i&&d-days[i-1]>=7*864e5).length,notes=a.ses.filter(x=>x.note&&x.note.trim()).length;
+  const L=[
+  mk("train","🌱","Постоянство","тренировок",[3,10,25],N,"reg"),mk("week","📅","Режим","тренировок за одну неделю",[3,4,6],maxWeek,"reg"),mk("plan","🗓","План недели","недель с выполненным планом",[1,3,6],weeks,"reg"),mk("back","🔄","Вернулся в строй","возвращений после перерыва от 7 дней",[1,3,5],back,"reg"),mk("notes","📝","Летописец","заметок после тренировок",[1,5,15],notes,"reg"),
+  mk("clean","🧭","Чистая работа","тренировок без ошибок",[1,3,8],cl,"tech"),mk("nol","💨","Без потерь времени","тренировок с нулевыми потерями",[1,3,8],nol,"tech"),mk("tcut","⏱","Быстрее на дистанции","% меньше потерь времени, чем на 1-й тренировке",[20,50,80],tcut,"tech"),mk("nines","⭐","Отличные оценки","оценок 9–10 за всё время",[5,20,60],nines,"tech"),mk("tens","🔟","Пять десяток","тренировок с пятью оценками «10»",[1,3,6],tens,"tech"),
+  mk("grow","📈","Рост","на сколько выросла средняя оценка с 1-й тренировки",[.5,1.5,3],g,"grow"),mk("fix","🛠","Исправил слабое","на сколько вырос слабый навык 1-й тренировки",[1,2,4],fx0,"grow"),mk("rise","🔥","Огненная серия","тренировок подряд с ростом оценки",[2,3,5],best,"grow"),
+  mk("calm","🧠","Спокойная голова","тренировок, где психология в среднем 8+",[1,3,8],psy,"psy"),mk("cool","🧘","Хладнокровие","тренировок, где самоконтроль и стресс 8+",[1,3,8],cool,"psy"),mk("conf","💪","Уверенный выбор","тренировок с уверенностью 9–10",[1,3,8],conf,"psy"),
+  mk("hon","🪞","Честный спортсмен","честных низких оценок (1–4): так находим точки роста",[3,10,25],lows,"odd"),mk("mir","🎭","Зеркало","тренировок с той же средней оценкой, что в прошлый раз",[1,3,6],mir,"odd"),mk("lark","🌅","Жаворонок","тренировок утром (до 9:00)",[1,3,8],lark,"odd"),mk("owl","🦉","Сова","тренировок вечером (после 20:00)",[1,3,8],owl,"odd"),mk("wend","🏖","Выходной боец","тренировок в выходные",[1,4,10],wend,"odd"),
+  ...SK.map((s,i)=>mk("m"+i,"🎖","Мастер: "+s[0],"побед навыка",[3,8,15],rs.filter(x=>x.r[i][0]>=8&&(i>=16||x.r[i][1]==0)).length,"mst"))];
+  return [mk("coll","🏅","Коллекционер","полученных достижений",[6,15,25],L.filter(x=>x.lv>0).length,"reg"),...L];
+}
+const levelMap=L=>Object.fromEntries(L.map(x=>[x.id,x.lv]));
+const GRP={reg:"Постоянство и режим",tech:"Техника",grow:"Рост",psy:"Психология",odd:"Необычные",type:"Виды тренировок",mst:"Мастер навыков"};
+const pips=x=>x.th.map((t,j)=>j<x.lv?"●":"○").join("");
+const nxt=x=>x.lv>=x.th.length?"Максимум! 🏆":`${x.u}: ${fmt(x.v)} из ${x.th[x.lv]}`;
+const achH=a=>{const L=achv(a),tot=L.reduce((t,x)=>t+x.th.length,0),got=L.reduce((t,x)=>t+x.lv,0),grp=g=>L.filter(x=>x.grp==g);
+  const grid=g=>`<div class="bgs">${grp(g).map(x=>`<div class="bg ${x.lv?"":"lock"}" data-l="${x.lv}"><span>${x.ic}</span><b>${x.nm}</b><div class="pip">${pips(x)}</div><small>${nxt(x)}</small></div>`).join("")}</div>`;
+  const mst=`<div class="card">${grp("mst").map(x=>`<div class="mr"><span>${x.nm.replace("Мастер: ","")}</span><span class="pip">${pips(x)}</span><em>${x.lv>=3?"макс.":x.v+"/"+x.th[x.lv]}</em></div>`).join("")}</div>`;
+  return `<details class="ach"><summary><span>🏅 Достижения</span><span>${got} из ${tot}</span></summary><p class="mut">У каждого достижения до 3 уровней (●●●). Под значком написано, что нужно для следующего уровня.</p><div class="prog" style="margin:0 0 6px"><i style="width:${got/tot*100}%"></i></div>${["reg","tech","grow","psy","odd"].map(g=>`<h3>${GRP[g]}</h3>${grid(g)}`).join("")}<h3>${GRP.mst}</h3><p class="mut" style="margin:0 0 6px">Победа навыка — тренировка, где оценка 8+ и нет ошибок. 3, 8 и 15 побед — уровни I, II, III.</p>${mst}</details>`};
+const newA=()=>{const L=achv(A()),Nw=(R.na||[]).map(q=>[L.find(x=>x.id==q[0]),q[1]]).filter(q=>q[0]);return Nw.length?`<div class="card good"><h3>🎉 ${Nw.some(q=>q[1])?"Новый уровень!":"Новое достижение!"}</h3>${Nw.sort((x,y)=>(x[0].grp=="mst")-(y[0].grp=="mst")).slice(0,4).map(q=>`<p style="margin:8px 0"><span style="font-size:28px">${q[0].ic}</span> <b>${q[0].nm}</b> — уровень ${q[0].lv} ${"●".repeat(q[0].lv)}<br><span class="mut">${q[0].u}: ${fmt(q[0].v)}</span></p>`).join("")}${Nw.length>4?`<p class="mut" style="margin:0">…и ещё ${Nw.length-4} в списке достижений</p>`:""}</div>`:""};
+const HELP=[
+["Как работает опрос","<p>После тренировки ты отвечаешь на вопросы. Для каждого из 16 навыков ставишь оценку 1–10, считаешь ошибки и секунды, которые из-за них потерял.</p><p>Программа считает коэффициент: (10 − оценка) × ошибки × секунды. Чем он больше, тем сильнее навык мешает, и над ним нужно работать. Нет ошибок — коэффициент 0, навык в порядке.</p><p>Навыки 17–21 — просто самооценка.</p>"],
+["Как выбираются слабые навыки","<p>Программа смотрит на последние 5 тренировок (свежие важнее старых) и для каждого из 16 навыков учитывает твою оценку (это главное), потерянное время и то, как часто были ошибки.</p><p>Навыки выстраиваются от самого слабого, первые три — твой план. Даже если всё хорошо, самое слабое звено мы всё равно покажем: так растут сильные спортсмены.</p><p>Цвет: красный — слабое, оранжевый — подтянуть, зелёный — в норме.</p>"],
+["Звук","<p>Кнопка 🔊 / 🔇 вверху (а во время опроса — справа над вопросом) включает и выключает звук.</p><ul><li>Мягкий «тик» при движении ползунка: чем выше оценка, тем выше нота.</li><li>Колокольчики за ответ и за контрольные точки.</li><li>Фанфары после тренировки и особый звук за новое достижение.</li></ul><p>Звуки тихие и короткие. Если рядом тренировка или урок, просто выключи их.</p>"],
+["Достижения и уровни","<p>У достижений есть до трёх уровней: ● бронза, ●● серебро, ●●● золото. Уровень растёт, когда ты повторяешь успех.</p><p>В разделе «Мастер навыков» считаются победы каждого навыка: победа — это тренировка, где оценка 8 и выше и нет ошибок. 3, 8 и 15 побед дают уровни I, II и III.</p><p>Есть и необычные достижения: за честные низкие оценки, за утренние и вечерние тренировки, за возвращение после перерыва.</p>"],
+["Резервная копия и отчёт для тренера","<p>Данные хранятся в браузере. Перед обновлением приложения или сменой устройства сохрани резервную копию: «Статистика → История → Резервная копия и отчёт». Файл (.json) можно загрузить обратно: «Объединить» добавит только новые тренировки, «Заменить» полностью заменит текущие данные.</p><p>Кнопка «Скачать отчёт для тренера» создаёт файл Excel: сводка с выводами, тренировки по дням, оценки по навыкам (с цветовой шкалой), ошибки и потери, рейтинг слабых мест и пять графиков прогресса.</p>"],
+["Как читать графики","<ul><li><b>Паутинка</b> — твой профиль. Далеко от центра — навык сильный, близко — слабый.</li><li><b>Линия роста</b> — средняя оценка по тренировкам. Идёт вверх — ты прогрессируешь.</li><li><b>Столбики</b> — секунды, потерянные на ошибках. Чем ниже, тем лучше.</li><li><b>▲ и ▼</b> — изменение оценки навыка с прошлой тренировки.</li><li><b>Красный, жёлтый, зелёный</b> на карте навыков: улучшать сейчас, позже, всё в порядке.</li></ul>"],
+["Словарь","<ul><li><b>КП</b> — контрольный пункт, куда нужно прибежать.</li><li><b>Легенда</b> — подпись, что за предмет на КП (камень, яма, пень).</li><li><b>Азимут</b> — направление по компасу.</li><li><b>Горизонтали</b> — линии на карте, которые показывают горки и ямки.</li><li><b>Перегон</b> — путь от одного КП до другого.</li><li><b>Ориентир-остановка</b> — заметный предмет перед КП: дошёл до него и начинаешь искать КП.</li><li><b>Привязка</b> — понять, где ты, сверив карту с местностью.</li><li><b>Призма</b> — оранжево-белый флажок на КП.</li></ul>"],
+["Перед тренировкой и после","<ul><li>Разминка 10 минут, вода, компас, свисток, карта в защитном пакете.</li><li>Одежда по погоде и запасные носки.</li><li>После бега: заминка, растяжка, разбор по карте, потом опрос в приложении.</li><li>Отдых тоже часть тренировки: хотя бы один день в неделю без нагрузки.</li></ul>"],
+["Безопасность в лесу","<ul><li>Не уходи в незнакомый лес один: скажи, куда идёшь и когда вернёшься.</li><li>Договорись о контрольном времени: не вернулся — тренер начинает поиск.</li><li>Потерялся — остановись, успокойся, найди ориентир или выходи на линейный ориентир (дорога, река).</li><li>Свисток: три длинных сигнала означают «помогите».</li><li>Береги глаза от веток, смотри под ноги, не бегай в темноте без фонаря.</li></ul>"],
+["Советы тренера","<ul><li>Один главный навык на 2 недели, остальные просто поддерживай.</li><li>Лучше 3 коротких тренировки в неделю, чем одна огромная.</li><li>Сначала точность, потом скорость.</li><li>После каждой ошибки спроси себя: что именно я не заметил?</li><li>Радуйся успехам: следи за рангом и достижениями.</li></ul>"],
+["Обратная связь","<p>Нашёл ошибку, есть идея или вопрос? Напиши мне:</p><ul><li>Почта: <a href=\"mailto:ironway.live@gmail.com\">ironway.live@gmail.com</a></li></ul>"]];
+let AC=null,MG=null,SND=true;try{SND=localStorage.getItem("orient-snd")!="0"}catch(e){}
+const ac=()=>{if(!SND)return null;try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.9;const cp=AC.createDynamicsCompressor();MG.connect(cp);cp.connect(AC.destination)}if(AC.state=="suspended")AC.resume();return AC}catch(e){return null}};
+const tone=(f,t0,d,type,v)=>{const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.05)};
+const NT=m=>440*Math.pow(2,(m-69)/12);
+const bell=(m,t0,d,v)=>{tone(NT(m),t0,d,"sine",v);tone(NT(m)*2.01,t0,d*.6,"sine",v*.3)};
+const snd=(k,x)=>{if(!SND||!ac())return;try{({
+  tap:()=>tone(NT(84),0,.05,"sine",.05),
+  on:()=>{bell(79,0,.2,.08);bell(84,.09,.28,.08)},
+  tick:()=>tone(NT([60,62,64,67,69,72,74,76,79,81][x-1]),0,.14,"triangle",.07),
+  good:()=>[84,88,91,96].forEach((m,j)=>bell(m,j*.07,.4,.07)),
+  start:()=>{bell(72,0,.2,.08);bell(79,.09,.32,.08)},
+  next:()=>{bell(79,0,.16,.08);bell(86,.07,.3,.08)},
+  mile:()=>[72,76,79,84].forEach((m,j)=>bell(m,j*.09,.45,.09)),
+  fin:()=>{[67,72,76,79].forEach((m,j)=>bell(m,j*.1,.4,.09));[72,76,79,84].forEach(m=>tone(NT(m),.45,1.1,"triangle",.06));bell(96,.5,.8,.05)},
+  ach:()=>[76,79,83,88,91].forEach((m,j)=>bell(m,j*.08,.6,.09)),
+  check:()=>bell(83,0,.12,.09),
+  warn:()=>tone(NT(55),0,.12,"sine",.08)
+})[k]()}catch(e){}};
+document.addEventListener("pointerdown",()=>ac(),{passive:true});
+const FC=["😟","😕","😕","🙂","🙂","😀","😀","😄","🤩","🏆"];
+let lastE=null;
+const cheer=(e,n)=>{const m={5:"Первые 5 позади! 💪",10:"Половина пути! 🔥",16:"Главные навыки пройдены, осталось чуть-чуть 🏁",20:"Последний вопрос!"}[n];if(m)return m;const P=e>=9?["Класс!","Огонь! 🔥","Вот это да! 🌟"]:e>=7?["Отлично!","Хорошо идёшь!","Так держать! 👍"]:e>=4?["Честный ответ — это сила!","Будем расти! 🌱","Идём дальше!"]:["Спасибо за честность! 🌱","Это точка роста 💡"];return P[(n*7+e)%P.length]};
+const burst=()=>{const m=$("#rate");if(!m||!m.appendChild)return;["⭐","✨","🎉","⭐","✨","🔥"].forEach(e=>{const s=document.createElement("span");s.className="sp";s.textContent=e;s.style.setProperty("--dx",(Math.random()*160-80)+"px");s.style.setProperty("--dy",(-40-Math.random()*70)+"px");s.style.setProperty("--r",(Math.random()*120-60)+"deg");m.appendChild(s);setTimeout(()=>s.remove(),950)})};
+const fx=x=>{try{const f=$("#face");if(f)f.textContent=FC[x-1];const b=$("#big");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");if(x!==lastE)snd("tick",x);if(x>=9&&(lastE===null||lastE<9)){burst();snd("good")}lastE=x;navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const confetti=()=>{try{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const d=document.createElement("div");d.className="cf";const E=["🎉","⭐","✨","🏅","🎊","💫"];for(let k=0;k<26;k++){const s=document.createElement("span");s.textContent=E[k%E.length];s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*.8+"s";s.style.setProperty("--r",(Math.random()*600-300)+"deg");d.appendChild(s)}document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}catch(e){}};
+const praiseH=()=>{
+  const a=A(),rs=a.ses.filter(x=>x.r),n=rs.length;if(!n)return"";
+  const cur=rs[n-1],c=cur.r.map(y=>y[0]),pv=n>1?rs[n-2]:null,p=pv?pv.r.map(y=>y[0]):null;
+  const up=p?c.map((v,i)=>({i,d:v-p[i]})).filter(o=>o.d>0).sort((x,y)=>y.d-x.d).slice(0,3):[];
+  const best=c.map((v,i)=>({i,v})).filter(o=>o.i<16).sort((x,y)=>y.v-x.v)[0];
+  const dm=p?mean(c.slice(0,16))-mean(p.slice(0,16)):0,dt=pv?TS(pv)-TS(cur):0,de=pv?EE(pv)-EE(cur):0;
+  const L=[];
+  if(up.length)L.push(`📈 Стало лучше: ${up.map(o=>SK[o.i][0]+" +"+o.d).join(", ")}`);
+  if(dm>0)L.push(`⬆️ Средняя оценка выросла на ${fmt(dm)}`);
+  if(dt>0)L.push(`⏱ Потеряно на ${dt} с меньше, чем в прошлый раз`);
+  if(de>0)L.push(`🎯 Ошибок меньше на ${de}`);
+  L.push(`💪 Самый сильный навык сегодня: ${SK[best.i][0]} (${best.v} из 10)`);
+  const k=up.length+(dm>0)+(dt>0)+(de>0);
+  const H=!pv?["🏁","Первый старт — это уже победа!","Теперь у тебя есть точка отсчёта. С каждой тренировкой будем видеть рост."]:k>=3?["🏆","Отличный прогресс!","Сегодня ты стал(а) заметно лучше."]:k>=1?["🎉","Молодец, ты растёшь!","Есть улучшения, так держать."]:["👏","Стабильная работа — тоже победа!","Ты держишь уровень. Следующий шаг — слабый навык из плана ниже."];
+  const xp=(R.xp||0)+up.length*5+(R.na||[]).length*20;
+  return `<div class="card hero good"><div class="em">${H[0]}</div><div class="tag" style="margin-top:6px">${esc(a.n)}</div><h2>${H[1]}</h2><p class="mut" style="margin:0">${H[2]}</p><ul>${L.map(x=>`<li>${x}</li>`).join("")}</ul><p style="margin:12px 0 0;font-weight:800;color:var(--acc)">⭐ За эту тренировку: ${xp} очков</p></div>`};
+let RT="dis",RQ="";
+const pr=t=>t.split("|").map(x=>{const i=x.indexOf(" ");return[x.slice(0,i),x.slice(i+1)]});
+const SYM=[
+["Рельеф","#b5722a","101 основная горизонталь|102 утолщённая горизонталь|103 вспомогательная горизонталь|104 бергштрих|105 высота горизонтали над уровнем моря|106 земляной обрыв|107 земляной вал|108 маленький земляной вал|109 промоина|110 сухая канава|111 бугор|112 микробугорок|113 продолговатый микробугорок|114 яма|115 микроямка|116 воронка|117 микронеровности|118 особый объект рельефа",1],
+["Скалы и камни","#6b6b6b","201 непреодолимая скальная стена|202 скальный столб|203 преодолимая скальная стена|204 скальная яма|205 пещера|206 камень|207 большой камень|208 каменная россыпь|209 группа камней|210 каменистая почва|211 открытый песок|212 голые скалы",1],
+["Гидрография","#2a87c9","301 море, озеро, пруд|302 прудик|303 лужа|304 непроходимая река|305 преодолимая река|306 ручей, канава|307 пересыхающий ручей|308 узкое болото|309 непроходимое болото|310 болото|311 заболоченность|312 колодец|313 родник|314 особый объект гидрографии",1],
+["Растительность","#3f9b4b","401 открытое окультуренное пространство|402 открытое окультуренное пространство с отдельными деревьями|403 неудобное для бега открытое пространство|404 неудобное для бега открытое пространство с отдельными деревьями|405 легкопробегаемый лес|406 медленнопробегаемый лес|407 медленнопробегаемый подлесок с хорошим обзором|408 труднопробегаемый лес|409 труднопробегаемый подлесок с хорошим обзором|410 непробегаемая растительность|411 растительность, легкопробегаемая в определённом направлении|412 сад|413 виноградник|414 чёткая граница возделываемой земли|415 пашня|416 чёткий контур растительности|417 нечёткий контур растительности|418 особый объект растительности 1|419 особый объект растительности 2|420 особый объект растительности 3",1],
+["Искусственные объекты","#555555","501 автомагистраль|502 широкая дорога с покрытием|503 узкая дорога с покрытием|504 улучшенная дорога|505 грунтовая дорога|506 тропа|507 тропинка|508 теряющаяся тропинка|509 узкая просека без тропы|510 чёткая развилка дорог|511 нечёткая развилка дорог|512 мостик|513 переправа с мостиком|514 переправа без мостика|515 железная дорога|516 телеграфная линия, канатная дорога|517 высоковольтная линия|518 тоннель|519 преодолимый каменный забор|520 полуразрушенный каменный забор|521 непреодолимый каменный забор|522 преодолимая ограда|523 полуразрушенная ограда|524 непреодолимая ограда|525 проход в заборе|526 постройка|527 населённый пункт|528 запрещённый для бега район|529 территория с покрытием|530 развалины|531 огневой рубеж, стрельбище|532 могила, обелиск, памятник|533 преодолимый трубопровод|534 непреодолимый трубопровод|535 высокая башня|536 маленькая башня|537 каменная пирамида, столб|538 кормушка|539 особый искусственный объект 1|540 особый искусственный объект 2",2],
+["Технические символы","#8a8a8a","601 линии магнитного меридиана (синие или чёрные), проводятся через 500 м|602 крест совмещения цветов|603 отметка высоты",2],
+["Обозначения дистанции","#c2237a","701 точка начала ориентирования|702 контрольные пункты|703 номер контрольного пункта|704 соединительная линия|705 маркированный участок|706 финиш|707 запрещённая для перехода граница|708 проход в ней|709 запрещённый для бега район|710 опасный район|711 запрещённый маршрут|712 медпункт|713 пункт питания",2],
+["Обозначения лыжней","#2e8b57","801 лыжня шириной 2 м и шире|802 лыжня шириной 1–1,5 м|803 узкая, плохая лыжня шириной до 1 м|804 заснеженная дорога|805 дорога без снега, посыпанная песком|806 накатанная площадка",2]];
+const LEG=[
+["Из чего состоит легенда","#c2237a","A порядковый номер КП|B код (номер) КП|C расположение|D объект КП (на чём стоит призма)|E особенности объекта|F размеры|G местоположение на объекте|H прочая информация",3],
+["C — расположение","#c2237a","0.1 южный|0.2 северо-восточный|0.3 верхний|0.4 нижний|0.5 средний",3],
+["D1 — формы рельефа","#c2237a","1.1 терраса|1.2 выступ|1.3 лощина|1.4 грунтовый обрыв|1.5 карьер|1.6 земляная насыпь|1.7 промоина|1.8 траншея / малая промоина|1.9 бугор|1.10 бугорок|1.11 седловина|1.12 яма|1.13 внемасштабная яма|1.14 воронка|1.15 микронеровности|1.16 муравейник",3],
+["D2 — скалы и камни","#c2237a","2.1 скальная стена|2.2 скальный столб|2.3 пещера|2.4 камень|2.5 поле камней|2.6 группа камней|2.7 каменистая поверхность|2.8 голая скала|2.9 проход",3],
+["D3 — гидрография","#c2237a","3.1 озеро|3.2 прудик|3.3 яма с водой|3.4 река / ручей|3.5 пересыхающая канава|3.6 узкое болото|3.7 болото|3.8 сухая земля в болоте|3.9 колодец|3.10 родник|3.11 резервуар",3],
+["D4 — растительность","#c2237a","4.1 открытое пространство|4.2 полуоткрытое пространство|4.3 угол леса|4.4 поляна|4.5 заросли|4.6 «живая изгородь»|4.7 граница растительности|4.8 группа деревьев|4.9 отдельное дерево|4.10 пень / корч",3],
+["D5 — искусственные сооружения","#c2237a","5.1 хорошая дорога|5.2 тропа|5.3 просека|5.4 пешеходный мост|5.5 линия электропередач|5.6 опора линии электропередач|5.7 тоннель|5.8 каменная стена|5.9 ограда|5.10 проход|5.11 постройка|5.12 вытоптанное место|5.13 развалины|5.14 трубопровод|5.15 вышка|5.16 охотничья платформа|5.17 граничный знак|5.18 кормушка|5.19 кострище|5.20 памятник|5.23 арка / проём|5.24 лестница",3],
+["D6 — специальные объекты","#c2237a","6.1 значение поясняется в технической информации|6.2 значение поясняется в технической информации",3],
+["E — особенности объекта","#c2237a","8.1 низкий|8.2 мелкий|8.3 глубокий|8.4 заросший|8.5 открытый|8.6 каменистый|8.7 заболоченный|8.8 песчаный|8.9 хвойный|8.10 лиственный|8.11 упавший / разрушенный",3],
+["F — размеры","#c2237a","5.5 высота / глубина|7x5 размер в плане|1.5/2.0 высота на склоне|1.5·2.0 высота двух объектов|10.1 пересечение|10.2 развилка",3],
+["G — местоположение на объекте","#c2237a","11.1 северная сторона|11.2 западный край, бровка|11.3 северо-западная часть|11.4 восточный угол (внутри)|11.5 южный угол (снаружи)|11.6 юго-западный мыс|11.7 изгиб|11.7 северо-восточный конец|11.8 верхняя часть|11.9 нижняя часть|11.10 на верху, вершина|11.11 под|11.12 подножие|11.13 юго-восточное подножие|11.14 между",3],
+["H — прочая информация","#c2237a","12.1 медицинская помощь|12.2 питание|12.3 радио-КП|12.4 судья-контролёр",3],
+["Специальные указания: путь на финиш","#c2237a","40 путь по маркировке непосредственно от КП|100 сходящаяся маркировка (воронка) начинается на некотором расстоянии от КП|60 маркировка отсутствует|= обязательные точки / проход для посещения|70 от КП до пункта смены карт по маркировке; число — расстояние в метрах",3]];
+const DG=["Как берутся КП","Кросс: бег летом","Зимой и на велосипеде","Особые форматы"];
+const DIS=[
+["🎯","В заданном направлении",0,"КП нужно брать строго по порядку: 1, 2, 3… Как добежать от КП до КП, выбираешь сам.","Самый обычный формат: спринт, классика, лонг, эстафеты. Главное — выбрать лучший путь и не ошибиться.","Результат — время прохождения трассы."],
+["🧺","По выбору",0,"На карте много КП, брать их можно в любом порядке. Сам решаешь, какие КП брать и по какому маршруту.","Нужно думать как тактик: выбрать порядок и успеть. Результат считается по времени или по очкам, с учётом штрафов.","Можно задать обязательный первый КП (к нему идут в заданном направлении) и обязательный финишный КП."],
+["🏷","На маркированной трассе",0,"Трасса размечена лентами на местности от старта до финиша. На карте её нет, а на пути стоят КП: нужно показать на карте, где они находятся.","Выбирать путь не нужно. Главное — точно понимать, где ты находишься на карте. За ошибки — штрафные круги или штрафное время.","Применяется в лыжном ориентировании."],
+["⚡","Кросс-спринт",1,"Короткая и очень быстрая дистанция в парках, дворах и городках.","Самая короткая дисциплина: решения принимаются на бегу, много поворотов, карта очень подробная и крупная.","Время победителя до 15 мин (в финале до 20) · 3–8 КП на 1 км · карта 1:4000 или 1:5000 (знаки ISSOM) · старт раздельный"],
+["🏃","Кросс-классика",1,"Основная дистанция в лесу: нужно и бежать, и ориентироваться.","Золотая середина между спринтом и лонгом: выбор пути уже важен, но скорость тоже решает.","Время победителя до 35 мин в квалификации, до 45 в финале (в прологе до 60) · 2–5 КП на 1 км · карта 1:10000 или 1:15000 · старт раздельный"],
+["🥾","Кросс-лонг",1,"Длинная дистанция с длинными перегонами.","На километр приходится меньше КП, а вариантов пути больше: нужны выносливость, тактика и умение выбирать путь.","Время победителя 25–90 мин · 1–3 КП на 1 км · карта 1:15000 · старт раздельный"],
+["🏔","Кросс-марафон",1,"Самая долгая дистанция.","Нужно распределить силы и питание. Проводится только для категорий «мужчины» и «женщины».","Время победителя 90–150 мин · до 4 КП на 1 км · карта 1:15000 · старт раздельный, задержанный или общий"],
+["📅","Кросс-многодневный",1,"Несколько стартов: прологи и финал, итог зависит от результатов забегов.","Важна стабильность несколько дней подряд, а не один удачный старт.","Пролог 10–150 мин, финал 10–90 мин · до 8 КП на 1 км · карта от 1:4000 до 1:15000"],
+["🤝","Кросс-эстафета (2, 3 или 4 человека)",1,"Команда бежит по очереди, каждый проходит свой этап.","Командная дисциплина: ошибка подводит всех. Первый этап стартует вместе, а у разных команд КП берутся в разном порядке (рассеивание), поэтому слепо следовать за соперником не получится.","Время победителя на этап: 6–80 мин для двоих, 15–65 для троих, 10–65 для четверых · результат — по финишу последнего"],
+["🏁","Общий старт (спринт, классика, лонг)",1,"Спортсмены стартуют одновременно: общим или групповым стартом. Бывает финал с задержанным стартом по итогам пролога.","Это гонка наперегонки: важны тактика, борьба и умение не следовать слепо за лидером.","Те же параметры трасс, что у спринта, классики и лонга, но старт не раздельный"],
+["🧺","Кросс-выбор",1,"Бег по выбору: КП берутся в любом порядке.","В отличие от классики, нужно решить не только «как добежать», но и «какие КП брать и в каком порядке».","Время победителя 15–65 мин · обычно 15–40 КП · карта 1:10000 или 1:15000 · старт раздельный, общий или групповой. Варианты: А — взять заданное число КП; Б — взять как можно больше КП за назначенное время; В — пройти все КП, нанесённые на карту"],
+["⛷","Лыжное ориентирование",2,"Ориентирование на лыжах по лыжням зимой.","На карте нанесены все лыжни, а КП обозначены числом через дефис после порядкового номера (например, 3-45). Главное — выбрать лыжню на развилке: вернуться с неё трудно.","Дисциплины: спринт, классика, лонг, марафон, многодневная, эстафеты, комбинация, маркированная трасса · знаки ISSkiOM"],
+["🚴","Велокросс (ориентирование на велосипеде)",2,"Ориентирование на велосипеде по дорогам и тропам.","Карта с дорожной сетью (ISMTBOM), КП обозначены числом через дефис. Ты выбираешь дороги и тропы, а не прямой путь по лесу.","Дисциплины: спринт, классика, лонг, общий старт, эстафеты"],
+["♿","Трейл-ориентирование (точное)",3,"Спортсмен передвигается только по разрешённым дорогам и тропам.","Скорость не главное: нужно определить, какой из флагов в точке КП стоит точно по центру кружка на карте. Подходит и людям с нарушениями опорно-двигательного аппарата.","Форматы: PreO (точное ориентирование) и TempO (на время)"],
+["🏙","Городское ориентирование",3,"Участники ищут КП на улицах города.","Дома, заборы и переходы: нужны крупные, подробные спринтовые карты.","Чаще всего проходит в формате спринта"],
+["🌙","Ночное ориентирование",3,"Соревнования в тёмное время суток.","Нужен фонарь, призмы могут быть светоотражающими. Видимость хуже, поэтому важнее компас и аккуратность.","По правилам ночные соревнования выделены в отдельный тип по времени суток"]];
+const CMP=[["Спринт","до 15–20 мин","3–8","1:4000, 1:5000"],["Классика","до 35–45 мин","2–5","1:10000, 1:15000"],["Лонг","25–90 мин","1–3","1:15000"],["Марафон","90–150 мин","до 4","1:15000"],["Выбор","15–65 мин","15–40 КП всего","1:10000, 1:15000"]];
+const MAPI=[
+["Масштаб","<p>Масштаб показывает, во сколько раз карта меньше местности.</p><ul><li>1:5000 — 1 см на карте = 50 м</li><li>1:10000 — 1 см = 100 м</li><li>1:15000 — 1 см = 150 м</li></ul><p>Чем больше число после двоеточия, тем мельче карта. Для спринта берут 1:4000 или 1:5000, для классики 1:10000 или 1:15000, для лонга 1:15000. Для младших возрастов могут использовать более крупный масштаб.</p>"],
+["Сечение рельефа","<p>Расстояние по высоте между соседними горизонталями: 5 м или 2,5 м. Надпись вроде «H = 5 м» стоит за рамкой карты. Чем гуще горизонтали, тем круче склон.</p>"],
+["Цвета карты","<ul class=\"cl\"><li><i class=\"sw\" style=\"background:#b5722a\"></i><b>Коричневый</b> — рельеф: горизонтали, ямы, бугры.</li><li><i class=\"sw\" style=\"background:#222\"></i><b>Чёрный</b> — скалы, камни, дороги, тропы, постройки.</li><li><i class=\"sw\" style=\"background:#2a87c9\"></i><b>Синий</b> — вода и болота.</li><li><i class=\"sw\" style=\"background:#f6dc6e\"></i><b>Жёлтый</b> — открытые места: поля, поляны.</li><li><i class=\"sw\" style=\"background:#4a9a4a\"></i><b>Зелёный</b> — густая растительность: чем темнее, тем труднее бежать.</li><li><i class=\"sw\" style=\"background:#fff\"></i><b>Белый</b> — обычный лес, где бежать легко.</li><li><i class=\"sw\" style=\"background:#c2237a\"></i><b>Малиновый</b> — дистанция: старт, КП, линия, финиш и легенды.</li></ul>"],
+["Растительность и скорость бега","<ul class=\"cl\"><li><i class=\"sw\" style=\"background:#fff\"></i><b>Белый</b> — лес, где бежать легко (405).</li><li><i class=\"sw\" style=\"background:#cfe8a8\"></i><b>Светло-зелёный</b> — бежать медленнее (406).</li><li><i class=\"sw\" style=\"background:#93cc7c\"></i><b>Зелёный</b> — бежать трудно (408).</li><li><i class=\"sw\" style=\"background:#4a9a4a\"></i><b>Тёмно-зелёный</b> — почти непроходимо (410).</li><li><i class=\"sw\" style=\"background:#f6dc6e\"></i><b>Жёлтый</b> — открытое пространство: поле, поляна (401).</li></ul><p>Полосы на белом поле означают подлесок с хорошим обзором (407, 409): бежать можно, но медленнее.</p>"],
+["Что написано за рамкой","<ul><li>Масштаб и высота сечения рельефа.</li><li><b>Аварийный азимут (АА)</b> — направление, куда идти, если заблудился: к финишу или к заметному линейному ориентиру.</li><li>Телефон организаторов и адрес арены. Для возрастов 14 лет и младше, а также для новичков это обязательно.</li></ul>"],
+["Где север","<p>Верх карты — север. Боковые стороны рамки, как правило, параллельны магнитному меридиану, поэтому карту легко сориентировать компасом. Текст на карте читается слева направо, с запада на восток.</p>"],
+["Системы условных знаков","<ul><li><b>ISOM</b> — бег по лесу.</li><li><b>ISSOM</b> — спринт (масштабы 1:4000 и 1:5000).</li><li><b>ISSkiOM</b> — лыжи (все лыжни на карте).</li><li><b>ISMTBOM</b> — велосипед (дорожная сеть).</li></ul><p>В разделе «Знаки карты» — таблица знаков с кодами 101–806 из брошюры.</p>"],
+["Призма (знак КП)","<p>Трёхгранная призма 30×30 см. Каждая грань разделена диагональю на белое поле сверху и оранжевое снизу. Низ призмы находится на 20–50 см над землёй. Рядом висит станция отметки и табличка с кодом КП.</p>"]];
+const TECH=[
+["Сориентируй карту","<p>Поверни карту так, чтобы север карты смотрел на север местности (по компасу). Тогда всё на карте окажется там же, где в жизни: налево на карте — налево на местности.</p>"],
+["Большой палец","<p>Держи большой палец на карте там, где ты сейчас. Бежишь — сдвигаешь палец. Так не теряешь место и сразу видишь следующий ориентир.</p>"],
+["Линейный ориентир","<p>Дорога, тропа, ручей, просека, забор: бежишь вдоль них и тратишь меньше сил на чтение карты.</p>"],
+["Ориентир-улавливатель","<p>Заметный объект за КП (дорога, ручей, поле). Если добежал до него, значит КП пробежал, и нужно вернуться.</p>"],
+["Точка атаки","<p>Выбери заметный предмет около КП и от него ищи КП. Это называют «ориентир-остановка» или «точка атаки». До неё беги быстро, после неё — осторожно.</p>"],
+["Азимут по карте","<ol><li>Приложи длинный край компаса к линии «я → КП» так, чтобы стрелка направления смотрела на КП.</li><li>Поверни лимб: линии на нём должны стать параллельны линиям севера на карте, а N смотреть на север карты.</li><li>Возьми компас в руку и поворачивайся, пока красная стрелка не совпадёт с N.</li><li>Беги в направлении стрелки.</li></ol>"],
+["Пары шагов","<p>Узнай, сколько пар шагов у тебя в 100 м (отдельно шагом и бегом). Тогда сможешь оценивать расстояние без часов.</p>"],
+["Читай вперёд","<p>Пока бежишь к КП, прочитай следующий перегон и план на 1–2 КП вперёд. Это экономит секунды на каждом КП.</p>"],
+["Намеренный увод","<p>Если КП стоит на линейном объекте (ручей, тропа), возьми заранее чуть в сторону. Тогда ты точно знаешь, куда повернуть, когда выйдешь на этот объект.</p>"],
+["Выбор пути","<p>Короче не всегда быстрее. Сравни варианты: по тропе, напрямик, в обход. Смотри на гору, болото, зелёнку и заборы.</p>"],
+["Рельеф","<p>Читай горки и ямки по горизонталям: чем гуще линии, тем круче склон. Бергштрихи (чёрточки) показывают, куда склон идёт вниз.</p>"],
+["Если потерялся","<ol><li>Остановись и вдохни. Не беги наугад.</li><li>Вспомни последний точный ориентир.</li><li>Найди рядом линейный ориентир (дорогу, ручей) и прибейся к нему.</li><li>Если совсем не получается, иди по аварийному азимуту (АА на карте) к финишу.</li></ol>"]];
+const RUL=[
+["Старт","<p>Приходи в зону старта заранее: у каждой зоны свои линии, нужно успеть пройти их все. На техническом старте часы и прерывистый звуковой сигнал; последний сигнал — это старт. От старта до точки начала ориентирования путь может быть размечен.</p>"],
+["Отметка (чип)","<ul><li>Перед стартом чип очищают, потом проверяют и регистрируют.</li><li>На каждом КП поднеси чип к станции и дождись звука или огонька. Код КП на станции должен совпадать с кодом в легенде.</li><li>На финише обязательно считай данные с чипа. Если ушёл из зоны финиша, не считав его, результат аннулируется.</li><li>Нет отметки какого-то КП или нарушен порядок — результат аннулируется.</li></ul>"],
+["Размеченные участки","<p>Размеченные участки (от старта до начала ориентирования, от последнего КП до финиша, обходы опасных мест) нужно пройти полностью, без срезов.</p>"],
+["Номера КП","<p>Коды КП начинаются с 31. Цифры, которые можно перепутать при перевороте (66, 68, 86, 89, 98, 99, 161, 669), подчёркивают.</p>"],
+["Зона изоляции","<p>Перед стартом или после финиша нельзя общаться с теми, кто ещё не бежал, и пользоваться связью: так всем достаётся одинаковая неизвестная трасса.</p>"],
+["Для юных спортсменов","<ul><li>На карте для 14 лет и младше есть аварийный азимут, телефон организаторов и адрес арены.</li><li>В районе есть мобильная связь.</li><li>Для 12 лет и младше опасные места размечены по периметру, а район ограничен чёткими объектами или разметкой.</li></ul>"],
+["Безопасность","<ul><li>Скажи, куда идёшь и когда вернёшься. Договорись о контрольном времени.</li><li>Возьми свисток: три длинных сигнала означают «помогите».</li><li>Береги глаза от веток и смотри под ноги. Не беги в темноте без фонаря.</li><li>Не заходи в запрещённые районы, отмеченные на карте.</li></ul>"]];
+const GL=[
+["КП","контрольный пункт: точка на карте и на местности, которую нужно найти."],["Призма","оранжево-белый знак КП."],["Легенда КП","таблица значков, которая описывает, на чём и где стоит КП."],["Перегон","путь от одного КП до другого."],["Рассеивание","разный порядок прохождения КП у разных спортсменов или команд."],["ТНО","точка начала ориентирования: место, с которого нужно начать читать карту."],["РВП","расчётное время победителя: на него считают длину дистанции."],["ПЧКП","планируемая частота КП: сколько КП приходится на 1 км."],["АА","аварийный азимут: куда идти, если заблудился."],["Квалификация, пролог, финал","этапы многоэтапных соревнований: сначала отбор или предварительные забеги, потом финал."],["Раздельный старт","спортсмены стартуют по одному через равные промежутки."],["Общий старт","все стартуют одновременно."],["Групповой старт","стартуют группами."],["Задержанный старт","старт с задержкой по результатам пролога: чем хуже результат, тем позже старт."],["Чип","электронная карточка, которая фиксирует отметки на КП."],["Станция","электронное устройство на КП, в которое чип записывает отметку."],["Азимут","угол между направлением на север и направлением на цель."],["Горизонталь","линия на карте, соединяющая точки одной высоты."],["Бергштрих","чёрточка на горизонтали, показывающая, куда склон идёт вниз."],["Масштаб","во сколько раз карта меньше местности."],["Сечение рельефа","разность высот между соседними горизонталями."],["Привязка","определение своего места на карте по ориентирам."],["Линейный ориентир","протяжённый объект (дорога, ручей, просека), вдоль которого удобно бежать."]];
+const cB="#b5722a",cK="#222",cW="#2a87c9",cWL="#a9d8f5",cG1="#cfe8a8",cG2="#93cc7c",cG3="#4a9a4a",cY="#f6dc6e",cM="#c2237a";
+const sP=(d,c,w,x)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w||1.6}" stroke-linecap="round" stroke-linejoin="round"${x?` stroke-dasharray="${x}"`:""}/>`;
+const sF=(d,f,c,w)=>`<path d="${d}" fill="${f}"${c?` stroke="${c}" stroke-width="${w||1}"`:""}/>`;
+const sO=(x,y,r,f,c,w)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f||"none"}"${c?` stroke="${c}" stroke-width="${w||1.5}"`:""}/>`;
+const sE=(rx,ry,f,c,w,d)=>`<ellipse cx="20" cy="14" rx="${rx}" ry="${ry}" fill="${f||"none"}"${c?` stroke="${c}" stroke-width="${w||1.6}"`:""}${d?` stroke-dasharray="${d}"`:""}/>`;
+const sT=(t,x,y,c,z)=>`<text x="${x}" y="${y}" font-size="${z||8}" fill="${c}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700">${t}</text>`;
+const sRF=(f,x)=>`<rect x="3" y="4" width="34" height="20" rx="3" fill="${f}"${x||""}/>`;
+const sCL=t=>`<g clip-path="url(#cp)">${t}</g>`;
+const sLN=(c,w,x)=>sP("M3 14H37",c,w,x),sCV=(c,w,x)=>sP("M3 20C10 6 16 22 23 12S33 8 37 7",c,w,x),RV="M2 20C12 4 25 24 38 8";
+const sTK=(c,w,l)=>sP([8,14,20,26,32].map(x=>`M${x} 14v${l}`).join(""),c,w);
+const sGD=(c,r,z)=>{let o="";for(let x=8;x<34;x+=z)for(let y=8;y<22;y+=z)o+=sO(x,y,r,c);return o};
+const sVS=(c,w,z)=>{let d="";for(let x=6;x<36;x+=z)d+=`M${x} 3V25`;return sCL(sP(d,c,w))};
+const sHS=(c,w,z)=>{let d="";for(let y=6;y<24;y+=z)d+=`M3 ${y}H37`;return sCL(sP(d,c,w))};
+const sDS=(c,w)=>{let d="";for(let x=-6;x<40;x+=6)d+=`M${x} 26L${x+20} 2`;return sCL(sP(d,c,w))};
+const sDX=(c,w)=>{let d="";for(let x=-6;x<40;x+=6)d+=`M${x} 2L${x+20} 26`;return sCL(sP(d,c,w))};
+const sXX=c=>sP("M14 8L26 20M26 8L14 20",c,2);
+const IC={
+101:sCV(cB,1.6),102:sCV(cB,3.6),103:sCV(cB,1.1,"3 2"),104:sCV(cB,1.6)+sP("M11 15v6M18 12v6M27 10v5",cB,1.4),105:sCV(cB,1.3)+sT("300",20,26,cB,7),
+106:sLN(cB,1.6)+sTK(cB,1.4,6),107:sLN(cB,1.6)+sTK(cB,1.4,3),108:sP("M10 14H30",cB,1.4)+sP("M14 14v3M20 14v3M26 14v3",cB,1.2),109:sP("M8 6L20 22L32 6",cB,1.8),110:sLN(cB,1.8,"1.5 3"),
+111:sE(11,6.5,"none",cB,1.8),112:sO(20,14,3,cB),113:sE(8,3,cB),114:sP("M10 9a10 8 0 0 0 20 0",cB,1.9),115:sP("M16 11a4 4 0 0 0 8 0",cB,1.9),116:sP("M11 7L20 21L29 7",cB,1.9),
+117:sO(10,10,1.5,cB)+sO(17,17,1.5,cB)+sO(23,10,1.5,cB)+sO(30,17,1.5,cB)+sO(33,9,1.5,cB),118:sXX(cB),
+201:sLN(cK,3.4)+sTK(cK,1.4,6),202:sF("M20 4L27 23H13Z",cK),203:sLN(cK,1.6)+sTK(cK,1.2,5),204:sP("M13 7L20 21L27 7",cK,2.2),205:sXX(cK)+sP("M12 14H28",cK,1.4),
+206:sO(20,14,2.8,cK),207:sO(20,14,6,cK),208:sGD(cK,1.3,5),209:sF("M12 22L16 12L20 22Z",cK)+sF("M20 22L24 10L28 22Z",cK),210:sGD(cK,.9,5),211:sRF("#ffe08a")+sGD("#8a6a1a",.9,5),212:sRF("#b9b9b9"),
+301:sF("M6 15C5 7 18 4 29 8S38 19 27 22 7 23 6 15Z",cWL,cW,1.4),302:sE(9,5.5,cWL,cW,1.4),303:sO(20,14,3.2,cWL,cW,1.2),
+304:sP(RV,cK,10.5)+sP(RV,cWL,7.5),305:sP(RV,cW,6),306:sP(RV,cW,1.8),307:sP(RV,cW,1.8,"3 3"),308:sLN(cW,2,"2 3"),
+309:sRF("#fff"," stroke=\"#222\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"")+sHS(cW,1.3,4),310:sP("M7 9h9M20 9h9M7 14h9M20 14h9M7 19h9M20 19h9",cW,1.6),311:sP("M8 10h6M20 10h6M14 17h6M26 17h6",cW,1.6),
+312:sO(20,14,4.5,"none",cW,2),313:sP("M14 10a6 6 0 0 0 12 0",cW,2)+sO(20,20,1.8,cW),314:sXX(cW),
+401:sRF(cY),402:sRF(cY)+sO(13,10,2,cG3)+sO(26,9,2,cG3)+sO(26,19,2,cG3),403:sRF(cY)+sHS("#c9a43b",1.2,4),404:sRF(cY)+sHS("#c9a43b",1.2,4)+sO(14,10,2,cG3)+sO(27,18,2,cG3),
+405:sRF("#fff"," stroke=\"#cfcfcf\""),406:sRF(cG1),407:sRF("#fff"," stroke=\"#cfcfcf\"")+sVS(cG2,2,5),408:sRF(cG2),409:sRF("#fff"," stroke=\"#cfcfcf\"")+sVS(cG3,2.4,4),410:sRF(cG3),411:sRF(cG2)+sDS("#fff",1.4),
+412:sRF(cY)+sGD(cG3,2,8),413:sRF(cY)+sVS(cG3,1.3,5),414:sLN(cK,1.3),415:sRF(cY)+sHS(cB,1.3,4),416:sLN(cK,1.5,"1 3"),417:sLN(cK,1,"1 5"),418:sO(20,14,4.5,"none",cG3,2),419:sXX(cG3),420:sO(20,14,3.2,cG3),
+501:sP("M3 14H37","#8b5a2b",9)+sP("M3 14H37",cY,2.6),502:sLN(cK,5.5),503:sLN(cK,3.4),504:sP("M3 11.5H37",cK,1.6)+sP("M3 16.5H37",cK,1.6),505:sLN(cK,1.8),506:sLN(cK,1.8,"6 3"),507:sLN(cK,1.3,"3 3"),508:sLN(cK,1.3,"1 3.5"),509:sLN(cK,1,"5 4"),
+510:sP("M6 5L20 16L34 5M20 16V24",cK,1.9),511:sP("M6 5L20 16L34 5M20 16V24",cK,1.5,"3 3"),512:sLN(cK,1.2)+sP("M13 14H27",cK,7),
+513:sP(RV,cW,6)+sP("M14 14H27",cK,2.8),514:sP(RV,cW,6)+sP("M14 14H27",cK,1.4,"2 2"),
+515:sLN(cK,2)+sP("M8 9v10M14 9v10M20 9v10M26 9v10M32 9v10",cK,1.4),516:sLN(cK,1)+sO(9,14,1.7,cK)+sO(20,14,1.7,cK)+sO(31,14,1.7,cK),517:sLN(cK,1.4)+sP("M10 10v8M20 10v8M30 10v8",cK,2.2),518:sP("M3 14H12M28 14H37M12 7V21M28 7V21",cK,1.9),
+519:sLN(cK,2)+sP("M10 14v-4M18 14v-4M26 14v-4M34 14v-4",cK,1.2),520:sLN(cK,2,"6 3"),521:sLN(cK,3.8),522:sLN(cK,1)+sP("M8 9l4 10M16 9l4 10M24 9l4 10M32 9l4 10",cK,1),523:sLN(cK,1,"4 3")+sP("M10 10l3 8M22 10l3 8M33 10l3 8",cK,1),524:sLN(cK,1.6)+sP("M6 9v10M10 9v10M14 9v10M18 9v10M22 9v10M26 9v10M30 9v10M34 9v10",cK,.9),525:sP("M3 14H14M26 14H37M14 9v10M26 9v10",cK,2),
+526:`<rect x="12" y="8" width="16" height="12" fill="${cK}"/>`,527:sRF("#d9a05b"),528:sRF("#fff")+sDS("#8c8f2a",1.6)+sDX("#8c8f2a",1.6),529:sRF("#d9b98a"),530:`<rect x="12" y="8" width="16" height="12" fill="none" stroke="${cK}" stroke-width="1.6" stroke-dasharray="2.5 2"/>`,
+531:sP("M5 14H26M22 10L27 14L22 18",cK,1.9)+sP("M33 6V22",cK,2.4),532:sP("M20 5V23M13 11H27",cK,2.4),533:sP("M3 12H37",cK,1.2,"5 2")+sP("M3 16H37",cK,1.2,"5 2"),534:sP("M3 12H37",cK,2.2)+sP("M3 16.5H37",cK,2.2),
+535:sO(20,14,3.6,cK)+sO(20,14,8,"none",cK,1.5),536:sP("M12 8H28M20 8V22",cK,2.4),537:sO(20,14,6.5,"none",cK,1.7)+sO(20,14,1.9,cK),538:sP("M20 23V6M13 12L20 6L27 12",cK,2.2),539:sO(20,14,5.5,"none",cK,2),540:sXX(cK),
+601:sP("M12 3V25M20 3V25M28 3V25",cW,1.3),602:sP("M20 4V24M8 14H32",cK,1.3)+sO(20,14,5,"none",cK,1.3),603:sO(10,14,1.8,cK)+sT("122",27,17,cK,10),
+701:sP("M20 4L33 23H7Z",cM,2.3),702:sO(20,14,10,"none",cM,2.3),703:sT("12",20,20,cM,16),704:sLN(cM,2.2),705:sLN(cM,2.6,"5 3"),706:sO(20,14,10,"none",cM,2.1)+sO(20,14,5.5,"none",cM,2.1),
+707:sLN(cM,3.4)+sP("M8 14l4-6M16 14l4-6M24 14l4-6M32 14l4-6",cM,1.6),708:sP("M3 14H14M26 14H37",cM,3.4),709:sRF("#fff"," stroke=\"#c2237a\" stroke-width=\"1.6\"")+sDS(cM,1.6),710:sRF("#fff"," stroke=\"#c2237a\" stroke-width=\"1.6\"")+sDS(cM,1.3)+sDX(cM,1.3),
+711:sP("M5 6l9 16M14 6L5 22M26 6l9 16M35 6L26 22",cM,2.2),712:sF("M17 4H23V11H30V17H23V24H17V17H10V11H17Z",cM),713:sP("M11 7H29L26 22H14Z",cM,2.2),
+801:sLN(cG3,6.5),802:sLN(cG3,3.6),803:sLN(cG3,2.2,"4 2.5"),804:sLN(cG3,5,"7 3"),805:sLN(cG3,4.5,"1.2 3.6"),806:sRF("none"," stroke=\"#4a9a4a\" stroke-width=\"1.5\"")+sHS(cG3,1.2,4)+sVS(cG3,1.2,5)};
+const LM={};"D1:1.4=106,D1:1.6=107,D1:1.7=109,D1:1.8=110,D1:1.9=111,D1:1.10=112,D1:1.12=114,D1:1.13=115,D1:1.14=116,D1:1.15=117,D2:2.1=201,D2:2.2=202,D2:2.3=205,D2:2.4=206,D2:2.5=208,D2:2.6=209,D2:2.7=210,D2:2.8=212,D3:3.1=301,D3:3.2=302,D3:3.3=303,D3:3.4=306,D3:3.5=307,D3:3.6=308,D3:3.7=310,D3:3.9=312,D3:3.10=313,D3:3.11=302,D4:4.1=401,D4:4.2=402,D4:4.5=410,D4:4.7=416,D4:4.9=418,D5:5.1=503,D5:5.2=506,D5:5.3=509,D5:5.4=512,D5:5.5=517,D5:5.7=518,D5:5.8=519,D5:5.9=522,D5:5.10=525,D5:5.11=526,D5:5.13=530,D5:5.14=533,D5:5.18=538,D5:5.20=532,H:12.1=712,H:12.2=713".split(",").forEach(x=>{const q=x.split("=");LM[q[0]]=q[1]});
+const AR=a=>`<g transform="rotate(${a} 20 14)">${sP("M20 23V5M13 12L20 5L27 12",cM,2.4)}</g>`;
+const NA={"южный":180,"северо-восточный":45,"северная сторона":0,"западный край, бровка":270,"северо-западная часть":315,"восточный угол (внутри)":90,"южный угол (снаружи)":180,"юго-западный мыс":225,"северо-восточный конец":45,"юго-восточное подножие":135};
+const SL=t=>sP("M6 22L34 6",cM,1.8)+sO(6+28*t,22-16*t,3.3,cM);
+const LI={
+"Из:порядковый номер КП":`<rect x="11" y="4" width="18" height="20" rx="3" fill="none" stroke="${cM}" stroke-width="2"/>`+sT("3",20,20,cM,16),
+"Из:код (номер) КП":sT("47",20,19,cM,15),
+"Из:расположение":AR(45),
+"Из:объект КП (на чём стоит призма)":sO(20,14,9,"none",cM,2)+sO(20,14,2.6,cM),
+"Из:особенности объекта":sP("M20 5V23M11 14H29M14 8L26 20M26 8L14 20",cM,1.8),
+"Из:размеры":sP("M6 14H34M6 9V19M34 9V19M10 11L6 14L10 17M30 11L34 14L30 17",cM,1.8),
+"Из:местоположение на объекте":sF("M20 25C11 15 11 5 20 5C29 5 29 15 20 25Z",cM)+sO(20,12,3,"#fff"),
+"Из:прочая информация":sO(20,14,10,"none",cM,2)+sT("i",20,19,cM,14),
+"C:верхний":SL(.88),"C:нижний":SL(.12),"C:средний":SL(.5),
+"D1:терраса":sP("M6 8H16V14H26V20H34",cB,2),
+"D1:выступ":sP("M6 6H20C28 6 28 22 20 22H6",cB,2),
+"D1:лощина":sP("M8 22V12C8 3 32 3 32 12V22",cB,2),
+"D1:карьер":sE(11,7,"none",cB,1.8)+sP("M13 10v3M20 9v3M27 10v3",cB,1.4),
+"D1:седловина":sP("M14 5C19 10 19 18 14 23M26 5C21 10 21 18 26 23",cB,2),
+"D1:муравейник":sP("M20 5V23M12 9L28 19M28 9L12 19",cB,2),
+"D2:проход":sP("M16 6H11V22H16M24 6H29V22H24",cK,2.2),
+"D3:сухая земля в болоте":sP("M6 8H34M6 20H34",cW,1.8)+sO(20,14,3,cB),
+"D4:угол леса":sF("M6 6H34V15H15V22H6Z",cG2)+sP("M15 22V15H34",cK,1.3,"1 3"),
+"D4:поляна":sE(11,6.5,cY)+sE(11,6.5,"none",cK,1,"1 2"),
+"D4:«живая изгородь»":sO(7,14,2.8,cG3)+sO(15,14,2.8,cG3)+sO(23,14,2.8,cG3)+sO(31,14,2.8,cG3),
+"D4:группа деревьев":sO(14,17,3.4,cG3)+sO(26,17,3.4,cG3)+sO(20,8,3.4,cG3),
+"D4:пень / корч":sO(20,14,5,"none",cG3,2)+sP("M17 11L23 17M23 11L17 17",cG3,1.6),
+"D5:опора линии электропередач":sP("M3 14H37",cK,1.2)+sP("M13 8L27 20M27 8L13 20",cK,2),
+"D5:вытоптанное место":sE(11,6.5,"none",cK,1.4)+sO(15,12,1,cK)+sO(24,16,1,cK)+sO(22,11,1,cK),
+"D5:вышка":sP("M12 23L20 6L28 23M15 17H25",cK,2),
+"D5:охотничья платформа":sP("M13 23V8H29",cK,2.4),
+"D5:граничный знак":IC[537],
+"D5:кострище":sO(20,14,9,"none",cK,1.6)+sP("M20 8L26 19H14Z",cK,1.6),
+"D5:арка / проём":sP("M12 23V8H28V23",cK,2.4),
+"D5:лестница":sP("M7 22H15V16H23V10H31",cK,2.2),
+"D6:#6.1":IC[540],"D6:#6.2":IC[539],
+"E:низкий":sP("M7 19Q20 7 33 19",cK,2.2),
+"E:мелкий":sP("M9 11Q20 21 31 11",cK,2.2),
+"E:глубокий":sP("M12 5V16Q12 23 20 23Q28 23 28 16V5",cK,2.2),
+"E:заросший":sP("M5 14H35",cK,1.6)+sO(11,8,2,cG3)+sO(20,20,2,cG3)+sO(29,8,2,cG3),
+"E:открытый":sRF("#fff"," stroke=\"#999\"")+sVS(cK,1.2,4),
+"E:каменистый":sGD(cK,1.3,6),
+"E:заболоченный":sP("M9 9H31M9 15H31M9 21H31",cW,2),
+"E:песчаный":sRF("#ffe08a")+sGD("#8a6a1a",.9,5),
+"E:хвойный":sF("M20 3L29 16H11Z",cG3)+sF("M20 10L31 23H9Z",cG3),
+"E:лиственный":sO(20,11,8,cG3)+sP("M20 19V25",cG3,2.4),
+"E:упавший / разрушенный":sP("M6 22L32 9",cK,3)+sP("M16 16L12 10M24 12L22 6",cK,1.6),
+"F:высота / глубина":sP("M10 4V24M6 8L10 4L14 8M6 20L10 24L14 20",cM,1.8)+sT("5.5",28,18,cM,11),
+"F:размер в плане":sT("7×5",20,19,cM,15),
+"F:высота на склоне":sT("1.5",11,12,cM,11)+sP("M8 24L32 4",cM,1.6)+sT("2.0",29,24,cM,11),
+"F:высота двух объектов":sT("1.5",20,12,cM,11)+sT("2.0",20,25,cM,11),
+"F:пересечение":sP("M9 5L31 23M31 5L9 23",cM,2.4),
+"F:развилка":sP("M9 5L20 14L31 5M20 14V24",cM,2.4),
+"G:изгиб":sP("M29 4L11 14L29 24",cM,2.4),
+"G:верхняя часть":sP("M20 4V24",cM,1.3)+sP("M20 4V14",cM,5),
+"G:нижняя часть":sP("M20 4V24",cM,1.3)+sP("M20 14V24",cM,5),
+"G:на верху, вершина":sP("M10 23V15Q10 5 20 5Q30 5 30 15V23",cM,2.2)+sO(20,12,2.4,cM),
+"G:под":sP("M7 9H33",cM,2.4)+sO(20,19,2.8,cM),
+"G:подножие":sP("M12 4V21H30",cM,2.6),
+"G:между":sP("M7 8H33M7 20H33",cM,2.4)+sO(20,14,2.6,cM),
+"H:радио-КП":sP("M20 24V11",cM,2.4)+sO(20,8,2.6,cM)+sP("M12 5Q8 10 12 15M28 5Q32 10 28 15",cM,1.8),
+"H:судья-контролёр":sO(20,6,3.6,cM)+sP("M20 10V19M11 14H29M20 19L14 25M20 19L26 25",cM,2.2)};
+const ico=(g,e)=>{let x="";if(g[3]<3)x=IC[e[0]]||"";else{const gp=g[0].split(" ")[0],k=LM[gp+":"+e[0]];x=LI[gp+":"+e[1]]||LI[gp+":#"+e[0]]||(k?IC[k]:((gp=="C"||gp=="G")&&NA[e[1]]!=null?AR(NA[e[1]]):""))}
+  return x?`<svg viewBox="0 0 40 28" width="56" height="39" aria-hidden="true"><defs><clipPath id="cp"><rect x="3" y="4" width="34" height="20" rx="3"/></clipPath></defs>${x}</svg>`:""};
+const card=(g,e)=>`<div class="sy"><div class="si">${ico(g,e)}</div><b style="background:${g[1]}">${e[0]}</b><span>${e[1]}</span></div>`;
+const finI=c=>{const rg=x=>sO(x,14,6,"none",cM,1.6),db=x=>sO(x,14,7,"none",cM,1.6)+sO(x,14,3.6,"none",cM,1.6),ar=sF("M122 14l-7-4v8z",cM);
+  const b={"40":sP("M17 14H116",cM,1.6,"5 3")+sT("40",66,10,cM,9)+ar+db(138),"100":sP("M17 5L70 14M17 23L70 14M70 14H116",cM,1.6)+sT("100",93,10,cM,9)+ar+db(138),"60":sT("60",72,18,cM,10)+db(138),"=":sP("M66 10H82M66 18H82",cM,2)+db(138),"70":sP("M17 14H110",cM,1.6,"5 3")+sT("70",62,10,cM,9)+sP("M118 22L128 6L138 22Z",cM,1.6)}[c]||"";
+  return `<svg viewBox="0 0 150 28" width="150" height="28" aria-hidden="true">${rg(10)}${b}</svg>`};
+const sgrp=g=>g[0].startsWith("Специальные")?`<details class="sg"><summary><span><i class="dt" style="background:${g[1]}"></i>${g[0]}</span><span>${pr(g[2]).length}</span></summary>${pr(g[2]).map(e=>`<div class="spr">${finI(e[0])}<span>${e[1]}</span></div>`).join("")}</details>`:`<details class="sg"><summary><span><i class="dt" style="background:${g[1]}"></i>${g[0]}</span><span>${pr(g[2]).length}</span></summary><div class="sgr">${pr(g[2]).map(e=>card(g,e)).join("")}</div></details>`;
+const sdis=d=>`<details><summary><span>${d[0]} ${d[1]}</span></summary><p style="margin:0 0 8px">${d[3]}</p><p class="why" style="margin:0 0 6px"><b>Чем отличается:</b> ${d[4]}</p><p class="fcts">${d[5]}</p></details>`;
+const sdl=a=>a.map(x=>`<details><summary><span>${x[0]}</span></summary><div class="hp">${x[1]}</div></details>`).join("");
+function refBody(){
+  const q=RQ.trim().toLowerCase();
+  if(q){
+    const hit=e=>(e[0]+" "+e[1]).toLowerCase().includes(q);
+    const part=(arr,t)=>{const o=arr.map(g=>({g,r:pr(g[2]).filter(hit)})).filter(x=>x.r.length);return o.length?`<h3>${t}</h3><div class="card">${o.map(x=>`<p class="mut" style="margin:8px 0 2px">${x.g[0]}</p>`+`<div class="sgr">${x.r.map(e=>card(x.g,e)).join("")}</div>`).join("")}</div>`:""};
+    const ds=DIS.filter(d=>(d[1]+" "+d[3]+" "+d[4]+" "+d[5]).toLowerCase().includes(q)).map(sdis).join("");
+    const tx=[...TECH,...MAPI,...RUL].filter(x=>(x[0]+" "+x[1]).toLowerCase().includes(q));
+    const gl=GL.filter(x=>(x[0]+" "+x[1]).toLowerCase().includes(q)).map(x=>`<p style="margin:6px 0"><b>${x[0]}</b> — ${x[1]}</p>`).join("");
+    return (part(SYM,"Знаки карты")+part(LEG,"Легенды КП")+(ds?`<h3>Дисциплины</h3>${ds}`:"")+(tx.length?`<h3>Техника, карта, правила</h3>${sdl(tx)}`:"")+(gl?`<h3>Словарь</h3><div class="card">${gl}</div>`:""))||`<p class="mut">Ничего не найдено. Попробуй другое слово или номер знака.</p>`;
+  }
+  if(RT=="dis")return `<div class="card"><p style="margin:0">Дисциплина зависит от того, как ты передвигаешься (бег, лыжи, велосипед), как берёшь КП (по порядку, по выбору или по разметке), сколько длится дистанция и как проходит старт.</p></div>
+  <h3>Сравнение кросса</h3><div class="card"><table class="tb"><tr><th>Дисциплина</th><th>Время победителя</th><th>КП на 1 км</th><th>Масштаб</th></tr>${CMP.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>
+  ${DG.map((n,i)=>`<h3>${n}</h3>${DIS.filter(d=>d[2]==i).map(sdis).join("")}`).join("")}`;
+  if(RT=="sym")return `<p class="mut">Нажми на раздел, чтобы увидеть знаки. Рисунки упрощены: на соревнованиях ориентируйся по официальной таблице знаков.</p>${SYM.map(sgrp).join("")}`;
+  if(RT=="leg")return `<div class="card"><h3>Как читать легенду</h3><div class="lgt"><b>A</b><b>B</b><b>C</b><b>D</b><b>E</b><b>F</b><b>G</b><b>H</b></div><p class="mut" style="margin:0 0 8px">Читай слева направо: номер КП по порядку, код на призме, откуда смотреть, на чём стоит КП, особенности, размеры, место на объекте и прочая информация. Над таблицей пишут дистанцию, длину и набор высоты.</p></div>${LEG.map(sgrp).join("")}`;
+  if(RT=="map")return sdl(MAPI);
+  if(RT=="tech")return sdl(TECH);
+  if(RT=="rul")return sdl(RUL);
+  return `<div class="card">${GL.map(x=>`<p style="margin:8px 0"><b>${x[0]}</b> — ${x[1]}</p>`).join("")}</div>`;
+}
+function refView(){
+  const T=[["dis","Дистанции"],["sym","Знаки карты"],["leg","Легенды КП"],["map","Карта"],["tech","Техника"],["rul","Правила"],["gl","Словарь"]];
+  return hdr()+`<div class="top" style="margin:0 0 4px"><button data-a="v" data-v="quiz">← Назад</button></div><h1>Справочник по ориентированию</h1><div class="chips sc" style="margin:8px 0 10px">${T.map(x=>`<button data-a="rt" data-v="${x[0]}" class="${RT==x[0]&&!RQ.trim()?"on":""}">${x[1]}</button>`).join("")}</div><input type="text" id="rq" placeholder="🔍 Поиск: яма, 4.9, тропа, спринт…" value="${esc(RQ)}"><div id="rres" style="margin-top:12px">${refBody()}</div><p class="mut" style="margin-top:14px">Названия и коды знаков — по брошюре «Условные знаки. Символьные легенды КП», рисунки перерисованы и упрощены для приложения. Дисциплины и правила: Правила вида спорта «спортивное ориентирование» (приказ Минспорта России от 03.05.2017 № 403); описание видов ориентирования на sportmaster.ru и rufso.ru. Правила могут обновляться: проверяй актуальную редакцию.</p>`;
+}
+
+/* ===== Экспорт / импорт ===== */
+let XS="",IMP=null,BKT="",DEL=false;
+async function saveFile(name,blob){
+  try{const d=await claude.use("downloads");if(d){await d.save({filename:name,data:blob});return "ok"}}catch(e){if(e&&e.code=="declined")return "declined"}
+  try{const u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return "ok"}catch(e){return "fail"}
+}
+async function doBk(){
+  const a=A(),txt=JSON.stringify({app:"orienteering-trainer",v:2,exported:new Date().toISOString(),athlete:{n:a.n,age:a.age,coach:a.coach,ses:a.ses,ach:a.ach,chk:a.chk},prefs:{theme:TH,sound:SND}},null,1);
+  const r=await saveFile("orientirovanie-kopiya-"+today+".json",new Blob([txt],{type:"application/json"}));
+  BKT=r=="ok"?"":txt;XS=r=="ok"?"✓ Резервная копия сохранена ("+a.ses.length+" тренировок).":r=="declined"?"Сохранение отменено.":"Файл не скачался. Скопируй текст ниже и сохрани его в файл .json.";
+  render(false)}
+function impText(t){
+  try{const o=JSON.parse(t),p=o.athlete||(o.ath&&o.ath[0]);if(!p||!Array.isArray(p.ses))throw 0;
+    const ses=p.ses.filter(x=>x&&Array.isArray(x.v)&&x.v.length==21).map(x=>({d:String(x.d||""),t:String(x.t||""),v:x.v.map(q=>q==null?null:+q),r:Array.isArray(x.r)&&x.r.length==21?x.r.map(y=>[+y[0]||0,+y[1]||0,+y[2]||0]):undefined,ts:+x.ts||undefined,note:x.note?String(x.note).slice(0,2000):undefined}));
+    IMP={n:String(p.n||""),age:String(p.age||""),coach:String(p.coach||""),ses,chk:p.chk&&typeof p.chk=="object"?p.chk:{}};
+    if(!ses.length&&!IMP.n)throw 0;XS=""}catch(e){IMP=null;XS="Это не файл резервной копии этого приложения."}
+  render(false)}
+function doIm(m){
+  const cur=A();
+  if(m=="c"){IMP=null;render(false);return}
+  if(m=="r"){cur.n=IMP.n||cur.n;cur.age=IMP.age;cur.coach=IMP.coach;cur.ses=IMP.ses;cur.chk=IMP.chk;XS="✓ Данные заменены: "+IMP.ses.length+" тренировок."}
+  else{const key=x=>(x.ts||x.d||"")+"|"+JSON.stringify(x.v),seen=new Set(cur.ses.map(key)),add=IMP.ses.filter(x=>!seen.has(key(x)));
+    cur.ses=[...cur.ses,...add].sort((x,y)=>(x.d||"").localeCompare(y.d||"")||(x.ts||0)-(y.ts||0));
+    if(!cur.n)cur.n=IMP.n;if(!cur.age)cur.age=IMP.age;if(!cur.coach)cur.coach=IMP.coach;cur.chk={...IMP.chk,...(cur.chk||{})};XS="✓ Добавлено тренировок: "+add.length+" (повторы пропущены)."}
+  cur.ach=levelMap(achv(cur));IMP=null;save();render(false)}
+const impH=()=>{const d=IMP.ses.map(x=>x.d).filter(Boolean).sort();return `<div class="card good" style="margin:10px 0 0"><h3>Найдена копия</h3><p class="mut" style="margin:0 0 6px">${esc(IMP.n||"без имени")} · тренировок: ${IMP.ses.length}${d.length?" · "+fd(d[0])+" — "+fd(d[d.length-1]):""}</p><button class="mu2 p" data-a="im" data-v="m">Объединить с текущими данными</button><button class="mu2" data-a="im" data-v="r">Заменить текущие данные копией</button><button class="mu2" data-a="im" data-v="c">Отмена</button></div>`};
+const impBox=()=>`<div class="card"><h3>Уже пользовался приложением?</h3><p class="mut" style="margin:0 0 8px">Загрузи файл резервной копии (.json), и вся история и достижения вернутся. Копию можно скачать в старой версии: «Статистика → История → Резервная копия и отчёт».</p><label class="btn" for="imf">⬆ Загрузить копию из файла</label><input type="file" id="imf" accept=".json,application/json" hidden><details class="mini"><summary>Или вставить текст копии</summary><textarea id="ipt" placeholder="Вставь сюда содержимое файла копии"></textarea><button class="mu2" data-a="ip">Загрузить из текста</button></details>${IMP?impH():""}${XS?`<p class="mut" style="margin:10px 0 0;font-weight:700">${esc(XS)}</p>`:""}</div>`;
+const dataH=()=>`<h2>Резервная копия и отчёт</h2><div class="card"><p class="mut" style="margin:0 0 8px">Сохрани копию перед обновлением приложения или сменой устройства. Её можно загрузить обратно в любой момент.</p><button class="mu2" data-a="bk">⬇ Скачать резервную копию (JSON)</button><label class="btn" for="imf">⬆ Загрузить копию из файла</label><input type="file" id="imf" accept=".json,application/json" hidden><details class="mini"><summary>Или вставить текст копии</summary><textarea id="ipt" placeholder="Вставь сюда содержимое файла копии"></textarea><button class="mu2" data-a="ip">Загрузить из текста</button></details>${IMP?impH():""}${XS?`<p class="mut" style="margin:10px 0 0;font-weight:700">${esc(XS)}</p>`:""}${BKT?`<textarea readonly>${esc(BKT)}</textarea>`:""}</div><div class="card"><p class="mut" style="margin:0 0 8px">Отчёт для тренера в Excel: тренировки, оценки по навыкам, ошибки и потери, слабые места и графики прогресса.</p><button class="mu2 p" data-a="xl">📊 Скачать отчёт для тренера (Excel)</button></div>`;
+document.addEventListener("change",e=>{const t=e.target;if(t.id=="imf"&&t.files&&t.files[0]){const rd=new FileReader();rd.onload=()=>impText(rd.result);rd.onerror=()=>{XS="Не удалось прочитать файл.";render(false)};rd.readAsText(t.files[0])}});
+
+/* ===== XLSX без библиотек: ZIP (без сжатия) + OOXML + графики ===== */
+const xe=v=>String(v==null?"":v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const xc=n=>{let t="";n++;while(n>0){const m=(n-1)%26;t=String.fromCharCode(65+m)+t;n=Math.floor((n-1)/26)}return t};
+const CRC=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipStore(files){
+  const en=new TextEncoder(),u16=n=>[n&255,(n>>8)&255],u32=n=>[n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255];
+  const dt=new Date(),dd=((dt.getFullYear()-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate(),tm=(dt.getHours()<<11)|(dt.getMinutes()<<5);
+  const out=[],cd=[];let off=0;
+  files.forEach(f=>{const nb=en.encode(f.name),d=en.encode(f.data),c=crc32(d);
+    const lh=[0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(tm),...u16(dd),...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0)];
+    out.push(new Uint8Array(lh),nb,d);
+    cd.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(tm),...u16(dd),...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+    off+=lh.length+nb.length+d.length});
+  const cds=cd.reduce((t,x)=>t+x.length,0);
+  const end=new Uint8Array([0x50,0x4b,5,6,...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cds),...u32(off),...u16(0)]);
+  const all=[...out,...cd,end],tot=all.reduce((t,x)=>t+x.length,0),res=new Uint8Array(tot);let p=0;all.forEach(x=>{res.set(x,p);p+=x.length});return res}
+const XH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+const cellX=(v,r,c)=>{const ref=xc(c)+(r+1);let st=0;if(v&&typeof v=="object"){st=v.s||0;v=v.v}
+  if(v===null||v===undefined||v==="")return st?`<c r="${ref}" s="${st}"/>`:"";
+  if(typeof v=="number")return isFinite(v)?`<c r="${ref}" s="${st}"><v>${+v.toFixed(4)}</v></c>`:"";
+  return `<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`};
+function sheetX(rows,o){
+  o=o||{};const cols=(o.w||[]).map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("");
+  const sd=rows.map((r,i)=>{const cs=r.map((v,j)=>cellX(v,i,j)).join("");return cs?`<row r="${i+1}"${o.h&&o.h[i]?` ht="${o.h[i]}" customHeight="1"`:""}>${cs}</row>`:""}).join("");
+  const fz=o.fz||[0,0],pane=fz[0]||fz[1]?`<pane ${fz[0]?`xSplit="${fz[0]}" `:""}${fz[1]?`ySplit="${fz[1]}" `:""}topLeftCell="${xc(fz[0])}${fz[1]+1}" activePane="${fz[0]&&fz[1]?"bottomRight":fz[1]?"bottomLeft":"topRight"}" state="frozen"/>`:"";
+  return XH+`<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetViews><sheetView workbookViewId="0"${o.noGrid?' showGridLines="0"':""}>${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>${cols?`<cols>${cols}</cols>`:""}<sheetData>${sd}</sheetData>${o.cf||""}<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/>${o.drawing?'<drawing r:id="rId1"/>':""}</worksheet>`}
+const XSTY=XH+`<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.0"/></numFmts><fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="15"/><color rgb="FF1F7A4D"/><name val="Calibri"/></font><font><i/><sz val="10"/><color rgb="FF666666"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F7A4D"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8F3EC"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="9"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="4" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="164" fontId="2" fillId="3" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+const CNS='xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+const strC=(f,a)=>`<c:strRef><c:f>${xe(f)}</c:f><c:strCache><c:ptCount val="${a.length}"/>${a.map((v,i)=>`<c:pt idx="${i}"><c:v>${xe(v)}</c:v></c:pt>`).join("")}</c:strCache></c:strRef>`;
+const numC=(f,a)=>`<c:numRef><c:f>${xe(f)}</c:f><c:numCache><c:formatCode>General</c:formatCode><c:ptCount val="${a.length}"/>${a.map((v,i)=>v==null||v===""?"":`<c:pt idx="${i}"><c:v>${+(+v).toFixed(3)}</c:v></c:pt>`).join("")}</c:numCache></c:numRef>`;
+const rng=(sh,c,r1,r2)=>`'${sh}'!$${xc(c)}$${r1}:$${xc(c)}$${r2}`;
+const serX=(i,name,nf,cf,cats,vf,vals,color,kind)=>{
+  const sp=kind=="bar"?`<c:spPr><a:solidFill><a:srgbClr val="${color}"/></a:solidFill></c:spPr><c:invertIfNegative val="0"/>`:`<c:spPr><a:ln w="31750" cap="rnd"><a:solidFill><a:srgbClr val="${color}"/></a:solidFill><a:round/></a:ln></c:spPr><c:marker><c:symbol val="${kind=="line"?"circle":"none"}"/>${kind=="line"?`<c:size val="7"/><c:spPr><a:solidFill><a:srgbClr val="${color}"/></a:solidFill></c:spPr>`:""}</c:marker>`;
+  return `<c:ser><c:idx val="${i}"/><c:order val="${i}"/><c:tx>${strC(nf,[name])}</c:tx>${sp}<c:cat>${strC(cf,cats)}</c:cat><c:val>${numC(vf,vals)}</c:val>${kind=="line"?'<c:smooth val="0"/>':""}</c:ser>`};
+function chartX(type,title,sers,o){
+  o=o||{};
+  const plot=type=="line"?`<c:lineChart><c:grouping val="standard"/><c:varyColors val="0"/>${sers.join("")}<c:marker val="1"/><c:axId val="111"/><c:axId val="222"/></c:lineChart>`:type=="bar"?`<c:barChart><c:barDir val="${o.horiz?"bar":"col"}"/><c:grouping val="clustered"/><c:varyColors val="0"/>${sers.join("")}<c:gapWidth val="60"/><c:axId val="111"/><c:axId val="222"/></c:barChart>`:`<c:radarChart><c:radarStyle val="marker"/><c:varyColors val="0"/>${sers.join("")}<c:axId val="111"/><c:axId val="222"/></c:radarChart>`;
+  const ax=`<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="${o.rev?"maxMin":"minMax"}"/></c:scaling><c:delete val="0"/><c:axPos val="${o.horiz?"l":"b"}"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="222"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx><c:valAx><c:axId val="222"/><c:scaling><c:orientation val="minMax"/>${o.max!=null?`<c:max val="${o.max}"/>`:""}<c:min val="0"/></c:scaling><c:delete val="0"/><c:axPos val="${o.horiz?"b":"l"}"/><c:majorGridlines><c:spPr><a:ln w="6350"><a:solidFill><a:srgbClr val="D9D9D9"/></a:solidFill></a:ln></c:spPr></c:majorGridlines>${o.vt?`<c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="ru-RU" sz="900" b="0"/><a:t>${xe(o.vt)}</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title>`:""}<c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="111"/><c:crosses val="${o.rev&&o.horiz?"max":"autoZero"}"/><c:crossBetween val="between"/>${o.major?`<c:majorUnit val="${o.major}"/>`:""}</c:valAx>`;
+  return XH+`<c:chartSpace ${CNS}><c:roundedCorners val="0"/><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="1300" b="1"/></a:pPr><a:r><a:rPr lang="ru-RU" sz="1300" b="1"/><a:t>${xe(title)}</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/>${plot}${ax}</c:plotArea>${sers.length>1?'<c:legend><c:legendPos val="b"/><c:overlay val="0"/></c:legend>':""}<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart></c:chartSpace>`}
+function buildXlsx(a){
+  const rs=a.ses.filter(x=>x.r),n=rs.length,sc=x=>x.r.map(y=>y[0]);
+  const df=d=>d?d.slice(8,10)+"."+d.slice(5,7)+"."+d.slice(0,4):"—";
+  const H=t=>({v:t,s:1}),N=v=>({v,s:3});
+  const g=foc(a),L=g.L,tot=achv(a),got=tot.reduce((t,x)=>t+x.lv,0),max=tot.reduce((t,x)=>t+x.th.length,0);
+  const S1="Сводка",S2="Тренировки",S3="Навыки (оценки)",S4="Ошибки и потери",S5="Слабые места",S6="Графики";
+  const dates=rs.map(x=>df(x.d));
+  /* Тренировки */
+  const t2=[[H("№"),H("Дата"),H("Средняя оценка, 16 навыков"),H("Техника (ср.)"),H("Психология (ср.)"),H("Качество (ср.)"),H("Ошибок"),H("Секунд потеряно"),H("Заметка")]];
+  rs.forEach((x,j)=>{const v=sc(x);t2.push([j+1,df(x.d),N(mean(v.slice(0,16))),N(mean(v.slice(0,11))),N(mean(v.slice(11,16))),N(mean(v.slice(16))),EE(x),TS(x),{v:x.note||"",s:5}])});
+  /* Навыки */
+  const t3=[[H("Навык"),H("Группа"),...dates.map(H),H("Среднее"),H("Последняя"),H("Изменение (последняя − первая)")]];
+  SK.forEach((s,i)=>{const v=rs.map(x=>x.r[i][0]);t3.push([s[0],GN[s[1]],...v,N(mean(v)),v[n-1],n>1?v[n-1]-v[0]:0])});
+  const cf=`<conditionalFormatting sqref="C2:${xc(n+1)}22"><cfRule type="colorScale" priority="1"><colorScale><cfvo type="num" val="1"/><cfvo type="num" val="6"/><cfvo type="num" val="10"/><color rgb="FFF8696B"/><color rgb="FFFFEB84"/><color rgb="FF63BE7B"/></colorScale></cfRule></conditionalFormatting>`;
+  /* Ошибки */
+  const t4=[[H("Навык"),H("Ошибок всего"),H("Секунд потеряно всего"),H("Тренировок с ошибками"),H("Среднее потерь на тренировку, с")]];
+  SK.slice(0,16).forEach((s,i)=>{const e=rs.reduce((t,x)=>t+x.r[i][1],0),sec=rs.reduce((t,x)=>t+x.r[i][1]*x.r[i][2],0),k=rs.filter(x=>x.r[i][1]>0).length;t4.push([s[0],e,sec,k,N(sec/n)])});
+  /* Слабые места */
+  const t5=[[H("Ранг"),H("Навык"),H("Индекс слабости (0–100)"),H("Оценка (ср. последних 5)"),H("Ошибки были, % тренировок"),H("Статус"),H("Что тренировать")]];
+  L.forEach((o,k)=>t5.push([k+1,SK[o.i][0],N(o.v*100),N(o.s),Math.round(o.fr*100),["в норме","подтянуть","слабое"][o.st],{v:DR[o.i].slice(0,2).map(x=>x[0]).join("; "),s:5}]));
+  /* Сводка */
+  const first=n?mean(sc(rs[0]).slice(0,16)):null,last=n?mean(sc(rs[n-1]).slice(0,16)):null,d=last-first;
+  const errs=rs.reduce((t,x)=>t+EE(x),0),secs=rs.reduce((t,x)=>t+TS(x),0);
+  const best=SK.slice(0,16).map((s,i)=>({i,v:mean(rs.map(x=>x.r[i][0]))})).sort((x,y)=>y.v-x.v).slice(0,3);
+  const T=g.top,notes=a.ses.filter(x=>x.note&&x.note.trim()).slice(-3);
+  const K=t=>({v:t,s:6}),W=t=>({v:t,s:5});
+  const t1=[[{v:"Отчёт для тренера",s:4}],[],
+   [K("Спортсмен"),W(a.n||"—")],[K("Возраст"),W(a.age||"—")],[K("Тренер / клуб"),W(a.coach||"—")],[K("Дата отчёта"),W(df(today))],[K("Тренировок с подробными данными"),n],[K("Период"),W(n?df(rs[0].d)+" — "+df(rs[n-1].d):"—")],[],
+   [{v:"Ключевые показатели",s:2}],
+   [K("Средняя оценка на первой тренировке"),N(first)],[K("Средняя оценка на последней тренировке"),N(last)],[K("Изменение"),{v:n>1?(d>0?"+":"")+d.toFixed(1)+(d>0?" (рост)":d<0?" (снижение)":" (без изменений)"):"нужно минимум 2 тренировки",s:5}],[K("Ошибок за всё время"),errs],[K("Секунд потеряно за всё время"),secs],[K("Достижения (уровни)"),W(got+" из "+max)],[],
+   [{v:"На что обратить внимание",s:2}],
+   ...T.map((o,k)=>[K(["Главный фокус","Второй фокус","Третий фокус"][k]),W(SK[o.i][0]+": оценка "+o.s.toFixed(1)+", ошибки в "+Math.round(o.fr*100)+"% тренировок, статус «"+["в норме","подтянуть","слабое"][o.st]+"»")]),
+   [K("Упражнения на ближайшие 2 недели"),W(T.length?DR[T[0].i].slice(0,2).map(x=>x[0]+" ("+x[2]+" мин)").join("; ")+(T[1]?"; "+DR[T[1].i][0][0]+" ("+DR[T[1].i][0][2]+" мин)":""):"—")],
+   [K("Самые сильные навыки"),W(best.map(o=>SK[o.i][0]+" ("+o.v.toFixed(1)+")").join("; "))],
+   ...notes.map(x=>[K("Заметка "+df(x.d)),W(x.note)]),[],
+   [K("Как читать отчёт"),W("листы «Тренировки» и «Навыки (оценки)» — данные по дням, «Слабые места» — рейтинг навыков для плана, «Графики» — динамика прогресса. Оценки по шкале 1–10, чем выше, тем лучше. Индекс слабости: чем выше, тем навык слабее.")]];
+  /* Графики */
+  const t6=[[{v:"Графики прогресса",s:4}],[{v:"Графики построены по листам «Тренировки», «Навыки (оценки)» и «Слабые места».",s:0}]];
+  const cat2=rng(S2,1,2,n+1),colr=["1F7A4D","C2237A","2A87C9","E6872E"];
+  const ch=[];
+  ch.push(chartX("line","Как растёт средняя оценка (1–10)",[2,3,4,5].map((c,k)=>serX(k,["Средняя оценка, 16 навыков","Техника (ср.)","Психология (ср.)","Качество (ср.)"][k],`'${S2}'!$${xc(c)}$1`,cat2,dates,rng(S2,c,2,n+1),rs.map(x=>{const v=sc(x);return [mean(v.slice(0,16)),mean(v.slice(0,11)),mean(v.slice(11,16)),mean(v.slice(16))][k]}),colr[k],"line")),{max:10,vt:"Оценка"}));
+  ch.push(chartX("bar","Секунды, потерянные на ошибках",[serX(0,"Секунд потеряно",`'${S2}'!$I$1`.replace("$I$","$H$"),cat2,dates,rng(S2,7,2,n+1),rs.map(TS),"D64545","bar")],{vt:"Секунды"}));
+  ch.push(chartX("bar","Количество ошибок по тренировкам",[serX(0,"Ошибок",`'${S2}'!$G$1`,cat2,dates,rng(S2,6,2,n+1),rs.map(EE),"E6872E","bar")],{vt:"Ошибок"}));
+  const cat3=rng(S3,0,2,17),nm=SK.slice(0,16).map(s=>s[0]);
+  ch.push(chartX("radar","Профиль навыков: среднее и последняя тренировка",[serX(0,"Среднее",`'${S3}'!$${xc(n+2)}$1`,cat3,nm,rng(S3,n+2,2,17),SK.slice(0,16).map((s,i)=>mean(rs.map(x=>x.r[i][0]))),"1F7A4D","radar"),serX(1,"Последняя",`'${S3}'!$${xc(n+3)}$1`,cat3,nm,rng(S3,n+3,2,17),SK.slice(0,16).map((s,i)=>rs[n-1].r[i][0]),"C2237A","radar")],{max:10,major:2}));
+  ch.push(chartX("bar","Рейтинг слабых мест (чем выше, тем слабее навык)",[serX(0,"Индекс слабости",`'${S5}'!$C$1`,rng(S5,1,2,17),L.map(o=>SK[o.i][0]),rng(S5,2,2,17),L.map(o=>o.v*100),"C2237A","bar")],{horiz:true,rev:true,vt:"Индекс слабости (0–100)"}));
+  const anc=[[0,3,10,22],[10,3,20,22],[0,23,10,42],[10,23,20,42],[0,43,10,66]];
+  const drw=XH+`<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart">${anc.map((q,i)=>`<xdr:twoCellAnchor><xdr:from><xdr:col>${q[0]}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${q[1]}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>${q[2]}</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${q[3]}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="${i+2}" name="График ${i+1}"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart r:id="rId${i+1}"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor>`).join("")}</xdr:wsDr>`;
+  const sh=[sheetX(t1,{w:[40,80],noGrid:true}),sheetX(t2,{w:[6,12,16,14,14,14,10,14,40],fz:[0,1],h:{0:32}}),sheetX(t3,{w:[34,22,...dates.map(()=>11),11,11,16],fz:[1,1],cf,h:{0:32}}),sheetX(t4,{w:[34,14,16,16,18],fz:[0,1],h:{0:32}}),sheetX(t5,{w:[7,34,16,16,16,12,60],fz:[0,1],h:{0:32}}),sheetX(t6,{w:[12],drawing:true,noGrid:true})];
+  const names=[S1,S2,S3,S4,S5,S6],R="http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  const files=[
+   {name:"[Content_Types].xml",data:XH+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${names.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>${ch.map((_,i)=>`<Override PartName="/xl/charts/chart${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>`).join("")}</Types>`},
+   {name:"_rels/.rels",data:XH+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+   {name:"xl/workbook.xml",data:XH+`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${names.map((m,i)=>`<sheet name="${xe(m)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`},
+   {name:"xl/_rels/workbook.xml.rels",data:XH+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${names.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${names.length+1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`},
+   {name:"xl/styles.xml",data:XSTY},
+   ...sh.map((x,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,data:x})),
+   {name:"xl/worksheets/_rels/sheet6.xml.rels",data:XH+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/drawing" Target="../drawings/drawing1.xml"/></Relationships>`},
+   {name:"xl/drawings/drawing1.xml",data:drw},
+   {name:"xl/drawings/_rels/drawing1.xml.rels",data:XH+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${ch.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/chart" Target="../charts/chart${i+1}.xml"/>`).join("")}</Relationships>`},
+   ...ch.map((x,i)=>({name:`xl/charts/chart${i+1}.xml`,data:x}))];
+  return zipStore(files)}
+async function doXl(){
+  const a=A();if(!a.ses.some(x=>x.r)){XS="Для отчёта нужен хотя бы один пройденный опрос.";render(false);return}
+  try{const u8=buildXlsx(a),r=await saveFile("otchet-trenera-"+today+".xlsx",new Blob([u8],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));XS=r=="ok"?"✓ Отчёт для тренера сохранён (листов: 6, графиков: 5).":r=="declined"?"Сохранение отменено.":"Файл не скачался. Попробуй открыть приложение в обычной вкладке браузера."}catch(e){XS="Не удалось создать отчёт."}
+  render(false)}
+function help(){return hdr()+`<h1>Справка тренера</h1><p class="mut">Здесь объяснено, что значат цифры, графики и упражнения.</p>`+HELP.map(h=>`<details><summary><span>${h[0]}</span><span>＋</span></summary><div class="hp">${h[1]}</div></details>`).join("")}
+function result(){const a=A(),h=resultB(),i=h.indexOf('<div class="sum">'),j=h.lastIndexOf('<div class="nav">');
+  return h.slice(0,i)+praiseH()+newA()+h.slice(i,j)+`<h2>Заметка</h2><div class="card"><textarea data-n="1" placeholder="Что получилось сегодня? Что было сложно?">${esc((a.ses[a.ses.length-1]||{}).note||"")}</textarea></div>`+h.slice(j)}
+const plan=a=>{
+  if(!a.ses.some(x=>x.r))return "";
+  const{m,L,top}=foc(a);
+  if(!top.length)return `<div class="card good"><h3>Отстающих навыков нет</h3><p class="mut" style="margin:0">Ошибок с потерей времени не найдено. Продолжайте тренировки и проходите опрос после каждой.</p></div>`;
+  const mx=Math.max(.05,...L.map(o=>o.v));
+  const bars=L.map(o=>{const k=top.findIndex(t=>t.i==o.i),c=["#2e8b57","#e6872e","#d64545"][o.st],t=["✓ в норме","подтянуть","слабое"][o.st];
+    return `<div class="pb"><span>${k>=0?`<b>${k+1}.</b> `:""}${SK[o.i][0]}</span><div><i style="width:${Math.max(3,(o.v||0)/mx*100)}%;background:${c}"></i></div><em style="color:${c}">${t}</em></div>`}).join("");
+  const wk=["Пн","Ср","Пт","Сб"].map((d,j)=>{const o=top[j%top.length],dr=DR[o.i],x=dr[Math.floor(j/top.length)%dr.length],k=top.indexOf(o);
+    return `<div class="wk"><b>${d}</b><i style="background:${ZC[k]}"></i><div><strong>${x[0]}</strong><br><small>${SK[o.i][0]}</small></div><em>${x[2]} мин</em>${ckH(a,j)}</div>`}).join("");
+  const cards=top.map((o,k)=>{const rows=SOL.filter(r=>SK[o.i][2].includes(r[2]));
+    return `<section class="card fc" style="--z:${ZC[k]}"><div class="fh"><span class="rk">${k+1}</span><div><h3>${SK[o.i][0]}</h3><p class="mut" style="margin:0">${ZN[k]} · оценка ${fmt(o.s)} из 10 · ошибки в ${Math.round(o.fr*100)}% тренировок</p></div></div><p class="why" style="margin:0 0 4px">${SKINFO[o.i]}</p>${drs(o.i)}${rows.length?`<details class="mini"><summary>Типичные ошибки и причины</summary><ul>${rows.map(r=>`<li><b>${r[0]}</b> — ${r[1]}.</li>`).join("")}</ul></details>`:""}</section>`}).join("");
+  const wq=m.map((v,i)=>({i,v})).filter(o=>o.i>=16&&o.v!=null&&o.v<8).sort((x,y)=>x.v-y.v).slice(0,2);
+  const qd=wq.map(o=>{const x=DR[o.i][0];return `<div class="dr"><b>${SK[o.i][0]}: ${x[0]}</b><span>оценка ${fmt(o.v)} · ${x[2]} мин</span><p>${x[1]}</p></div>`}).join("");
+  return `${top[0].st==0?`<div class="card good"><h3>Отличная работа!</h3><p class="mut" style="margin:0">Серьёзных проблем нет. Но у каждого спортсмена есть самое слабое звено — вот куда направить силы дальше.</p></div>`:""}<h2>Карта навыков</h2><div class="card"><p class="mut" style="margin:0 0 6px">Навыки выстроены от самого слабого. Учитываются оценка, ошибки и потерянное время за последние 5 тренировок.</p><div class="lg"><span><i class="dt" style="background:#d64545"></i>слабое</span><span><i class="dt" style="background:#e6872e"></i>подтянуть</span><span><i class="dt" style="background:#2e8b57"></i>в норме</span></div>${bars}</div>
+  ${goalH(a,top[0])}<h2>План на неделю</h2><div class="card"><p class="mut" style="margin:0 0 6px">Сделал тренировку — нажми на квадратик. Выполнено ${doneN(a)} из 4.</p>${wk}</div>
+  <h2>Над чем работать и что тренировать</h2>${cards}${qd?`<h2>Подтянуть качество</h2><div class="card">${qd}</div>`:""}`};
+function resultB(){
+  const a=A(),er=R.ans.slice(0,16).reduce((t,r)=>t+r.f,0),tm=R.ans.slice(0,16).reduce((t,r)=>t+r.f*r.g,0),avg=R.ans.slice(16).reduce((t,r)=>t+r.e,0)/5;
+  return `<div class="prog"><i style="width:100%"></i></div><div class="tag">${esc(a.n)} · ${esc(R.d)} ${esc(R.t)}</div><h1>Итог тренировки</h1>
+  <div class="sum"><div><b>${er}</b><span>ошибок</span></div><div><b>${tm}</b><span>секунд потеряно</span></div><div><b>${fmt(avg)}</b><span>качество, среднее</span></div><div><b>${a.ses.length}</b><span>записей в истории</span></div></div>
+  ${plan(a)}
+  <div class="card"><h3>Качество ориентирования на этой тренировке</h3>${SK.slice(16).map((s,k)=>`<div class="q ${R.ans[16+k].e<8?"w":""}"><span>${s[0]}</span><span>${R.ans[16+k].e}</span></div>`).join("")}</div>
+  <div class="nav"><button data-a="v" data-v="stats">Статистика</button><button class="p" data-a="new">Новый опрос</button></div>`;
+}
+function resultOld(){
+  const a=A(),m=SK.map((_,i)=>med(a.ses.map(x=>x.v[i])));
+  const cur=R.ans.map((r,i)=>coef(i,r));
+  const lag=m.map((v,i)=>({i,v})).filter(o=>o.i<16&&o.v>0).sort((x,y)=>y.v-x.v).slice(0,3);
+  const mx=lag.length?lag[0].v:1;
+  const er=R.ans.slice(0,16).reduce((t,r)=>t+r.f,0),tm=R.ans.slice(0,16).reduce((t,r)=>t+r.f*r.g,0);
+  const avg=(R.ans.slice(16).reduce((t,r)=>t+r.e,0)/5);
+  const card=(o,n)=>{const rows=SOL.filter(r=>SK[o.i][2].includes(r[2]));
+    return `<div class="card"><h3><span class="rank">${n+1}</span>${SK[o.i][0]}</h3>
+    <div class="bar"><i style="width:${o.v/mx*100}%"></i></div>
+    <p class="mut">Медианный коэффициент: ${fmt(o.v)} · на этой тренировке: ${fmt(cur[o.i])}</p>
+    ${rows.length?`<ul>${rows.map(r=>`<li><b>${r[0]}</b> — ${r[1]}.<br>Тренировать: ${r[3]}</li>`).join("")}</ul>`:""}</div>`};
+  const wq=m.map((v,i)=>({i,v})).filter(o=>o.i>=16&&o.v!=null&&o.v<8).sort((x,y)=>x.v-y.v);
+  return `<div class="prog"><i style="width:100%"></i></div><div class="tag">${esc(a.n)} · ${esc(R.d)} ${esc(R.t)}</div><h1>Итог тренировки</h1>
+  <div class="sum"><div><b>${er}</b><span>ошибок</span></div><div><b>${tm}</b><span>секунд потеряно</span></div><div><b>${fmt(avg)}</b><span>качество, среднее</span></div><div><b>${a.ses.length}</b><span>записей в истории</span></div></div>
+  <h2>Над чем работать</h2>
+  ${lag.length?lag.map(card).join(""):`<div class="card good"><h3>Отстающих навыков нет</h3><p class="mut" style="margin:0">Ошибок с потерей времени не зафиксировано.</p></div>`}
+  <div class="card"><h3>Качество ориентирования</h3>${SK.slice(16).map((s,k)=>`<div class="q ${R.ans[16+k].e<8?"w":""}"><span>${s[0]}</span><span>${R.ans[16+k].e}</span></div>`).join("")}
+  ${wq.length?`<p class="mut" style="margin:10px 0 0">Слабее всего (медиана): ${wq.slice(0,2).map(o=>SK[o.i][0]+" — "+fmt(o.v)).join("; ")}.</p>`:""}</div>
+  <div class="nav"><button data-a="v" data-v="stats">Статистика</button><button class="p" data-a="new">Новый опрос</button></div>`;
+}
+function render(top=true){
+  $("#app").innerHTML=V=="stats"?stats():V=="help"?help():V=="ref"?refView():R.s<0?start():R.s<21?step():result();
+  document.body.classList.toggle("tabbed",V!="quiz"||R.s<0);
+  if(V=="quiz"&&R.s==21&&!R.cfd){R.cfd=1;confetti();snd("fin");if((R.na||[]).length)setTimeout(()=>snd("ach"),1100)}
+  if(top)scrollTo(0,0);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-a]");if(!b)return;
+  const a=b.dataset.a,v=b.dataset.v,r=R.ans[R.s];
+  if(a!="dh")armA=false;if(a=="v"||a=="st")DEL=false;
+  if(a=="pf"){if(!(A().n||"").trim())return;A().n=A().n.trim();save();render();return}
+  if(["v","st","tt","tm","th","f","g","pf","new","rt","zm","zc","zw"].includes(a))snd("tap");
+  if(a=="dh"||a=="ds")snd("warn");
+  if(a=="snd"){SND=!SND;try{localStorage.setItem("orient-snd",SND?"1":"0")}catch(e){}if(SND)snd("on");render(false);return}
+  if(a=="rt"){RT=v;RQ="";render(false);return}
+  if(a=="bk"){doBk();return}
+  if(a=="xl"){doXl();return}
+  if(a=="ip"){const e1=$("#ipt");impText(e1?e1.value:"");return}
+  if(a=="im"){doIm(v);return}
+  if(a=="st"){ST=v;render();return}
+  if(a=="ck"){const c=A().chk=A().chk||{};c[v]=!c[v];snd(c[v]?"check":"tap");const had=A().ach&&!Array.isArray(A().ach),b=had?A().ach:{},LV=achv(A()),up=LV.filter(x=>x.lv>(b[x.id]||0));A().ach=levelMap(LV);if(had&&up.length&&c[v]){R.tt="🏅 "+up[0].nm+": уровень "+up[0].lv+"!";snd("ach")}save();render(false);return}
+  if(a=="dh"){DEL=true;XS="";render(false);return}
+  if(a=="dc"){DEL=false;XS="";render(false);return}
+  if(a=="dh2"){S.ath=[{n:"",age:"",coach:"",ses:[],ach:undefined,chk:{}}];S.cur=0;DEL=false;IMP=null;BKT="";XS="";R={s:-1,d:today,t:"",ans:blank()};V="quiz";ST="ov";save();render();return}
+  if(a=="tm"){TH=v;TP=false;try{localStorage.setItem("orient-theme",TH)}catch(e){}applyTh();render(false);return}
+  if(a=="da"){if(S.ath.length<2)return;if(!armA){armA=true;render(false);return}S.ath.splice(S.cur,1);S.cur=0;armA=false;save();render(false);return}
+  if(a=="v"){V=v;arm=-1;render();return}
+  if(a=="th"){TP=!TP;try{}catch(e){}applyTh();render(false);return}
+  if(a=="ds"){if(arm!=+v){arm=+v;render(false);return}A().ses.splice(+v,1);arm=-1;save();render(false);return}
+  if(a=="ath"){S.cur=+v;save()}
+  else if(a=="add"){const n=$("#nm").value.trim();if(!n)return;S.ath.push({n,ses:[]});S.cur=S.ath.length-1;save()}
+  else if(a=="tt")R.t=R.t==v?"":v;
+  else if(a=="go"){
+    if(R.s<0){R.d=$("#dt").value||today}
+    if(+v==21){const a0=A(),b=(a0.ach&&!Array.isArray(a0.ach))?a0.ach:levelMap(achv(a0));a0.ses.push({d:R.d,t:R.t,v:R.ans.map((x,i)=>coef(i,x)),r:R.ans.map(x=>[x.e,x.f,x.g]),ts:Date.now()});const LV=achv(a0);R.na=LV.filter(x=>x.lv>(b[x.id]||0)).map(x=>[x.id,b[x.id]||0]);a0.ach=levelMap(LV);save()}
+    if(+v>R.s&&R.s>=0&&R.s<21){const q=R.ans[R.s];R.cn=R.cn||{};if(!R.cn[R.s]){R.cn[R.s]=1;const g=10+(q.e>=8?5:0)+(R.s<16&&q.f==0?5:0);R.xp=(R.xp||0)+g;R.ch=[`<b>+${g} ⭐</b> ${cheer(q.e,+v)}`,[5,10,16,20].includes(+v)]}}
+    if(+v!=21)snd(R.s<0?"start":+v>R.s?([5,10,16,20].includes(+v)?"mile":"next"):"tap");
+    R.an=+v!=R.s?1:0;R.s=+v;render();return}
+  else if(a=="e"){r.e=+v;if(+v==10||R.s>15){r.f=0;r.g=0}}
+  else if(a=="f"){r.f=Math.max(0,r.f+ +v);if(!r.f)r.g=0}
+  else if(a=="g")r.g=+v;
+  else if(a=="new"){R={s:-1,d:today,t:"",ans:blank()};render();return}
+  const s0=R.s;render(false);
+  if(a=="e"&&(+v==10||(s0>15&&s0<20)))setTimeout(()=>{if(R.s==s0){const n=$(".nav .p");n&&n.click()}},350);
+});
+document.addEventListener("input",e=>{const t0=e.target;if(t0.id=="rq"){RQ=t0.value;const rr=$("#rres");if(rr)rr.innerHTML=refBody();return}if(t0.dataset&&t0.dataset.n){const ss=A().ses;if(ss.length){ss[ss.length-1].note=t0.value;save()}}if(t0.dataset&&t0.dataset.p){A()[t0.dataset.p]=t0.value;save()}if(e.target.id=="sl")setE(+e.target.value);if(e.target.id=="gv")R.ans[R.s].g=Math.max(0,+e.target.value||0)});
+render();
+(async()=>{try{
+  const [db,u]=await Promise.all([claude.use("db"),claude.use("user")]);
+  if(!db||!u)return;const id=await u.id();if(!id)return;
+  DB=db.collection("data/users/"+id).doc("orient");
+  const snap=await DB.get();
+  if(snap.exists){const r=JSON.parse(snap.data().json);
+    if((r.t||0)>(S.t||0)&&r.ath&&r.ath.length){S=norm(r);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}render(false)}else push();
+  }else push();
+}catch(e){}})();
+</script></body></html>
